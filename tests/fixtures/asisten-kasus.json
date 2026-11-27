@@ -1,0 +1,359 @@
+{
+  "keterangan": "Dibuat oleh apps/api/buat_kasus_asisten.py. Mesin JS dan Python harus memberi balasan yang sama persis.",
+  "skenario": [
+    {
+      "langkah_id": "ml3-1",
+      "giliran": [
+        {
+          "pesan": "aku bingung",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Coba baca soalnya lagi. Apa yang diketahui, dan apa yang ditanyakan?",
+            "status": null,
+            "tahap": 1,
+            "tahap_berikut": 2,
+            "tingkat": 1
+          }
+        },
+        {
+          "pesan": "apa itu distributif?",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Kalikan 3 dengan 2y, lalu kalikan 3 dengan 1.",
+            "status": null,
+            "tahap": 2,
+            "tahap_berikut": 3,
+            "tingkat": 2
+          }
+        },
+        {
+          "pesan": "masih bingung",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Isi titik-titiknya: 3 × 2y = ...y dan 3 × 1 = .... Tulis keduanya dengan tanda +.",
+            "status": null,
+            "tahap": 3,
+            "tahap_berikut": 4,
+            "tingkat": 3
+          }
+        },
+        {
+          "pesan": "",
+          "jawaban": "6y + 1",
+          "harapan": {
+            "balasan": "Mesin sudah memeriksa: jawabanmu di kotak belum tepat. Tidak apa-apa, kita perbaiki bersama. Bagian yang sudah tepat: suku y. Bagian yang perlu dicek: angka tanpa huruf (konstanta). Contoh lain: 2(4a + 5) = (2 × 4a) + (2 × 5) = 8a + 10. Sekarang pakai cara yang sama untuk 3(2y + 1).",
+            "status": "salah",
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 3
+          }
+        },
+        {
+          "pesan": "aku nggak ngerti",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Kerjakan satu langkah saja, lalu tulis hasilnya di kotak jawaban.",
+            "status": null,
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 3
+          }
+        },
+        {
+          "pesan": "lagi",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Kamu sudah berusaha, bagus! Tulis apa pun yang kamu pikirkan di kotak jawaban, lalu tekan Periksa. Mesin akan memberi tahu apakah sudah tepat.",
+            "status": null,
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 3
+          }
+        },
+        {
+          "pesan": "lagi",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Coba lihat lagi contoh soal serupa tadi, lalu tiru caranya satu baris demi satu baris untuk soalmu.",
+            "status": null,
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 3
+          }
+        },
+        {
+          "pesan": "lagi",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Setelah kamu menekan Periksa, pembahasan langkah ini akan muncul. Kamu bisa mempelajarinya pelan-pelan.",
+            "status": null,
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 3
+          }
+        },
+        {
+          "pesan": "lagi",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Boleh juga istirahat sebentar, lalu baca soalnya sekali lagi dengan tenang. Kamu pasti bisa!",
+            "status": null,
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 3
+          }
+        }
+      ]
+    },
+    {
+      "langkah_id": "ml3-2",
+      "giliran": [
+        {
+          "pesan": "",
+          "jawaban": "-2y - 8",
+          "harapan": {
+            "balasan": "Mesin sudah memeriksa: jawabanmu di kotak belum tepat. Tidak apa-apa, kita perbaiki bersama. Bagian yang sudah tepat: suku y. Bagian yang perlu dicek: angka tanpa huruf (konstanta). Kerjakan satu langkah saja, lalu tulis hasilnya di kotak jawaban.",
+            "status": "salah",
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 1
+          }
+        },
+        {
+          "pesan": "kenapa?",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Kalikan −2 dengan y, lalu −2 dengan −4. Ingat: negatif × negatif = positif.",
+            "status": null,
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 1
+          }
+        },
+        {
+          "pesan": "",
+          "jawaban": "-2(y - 4)",
+          "harapan": {
+            "balasan": "Mesin sudah memeriksa: hasilmu sudah setara, tapi masih bisa dijabarkan lagi. Isi titik-titiknya: −2 × y = ...y dan −2 × (−4) = .... Hasil kedua bertanda positif.",
+            "status": "setara",
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 2
+          }
+        },
+        {
+          "pesan": "",
+          "jawaban": "-2y + 8",
+          "harapan": {
+            "balasan": "Mesin sudah memeriksa: jawabanmu di kotak sudah benar. Hebat! Contoh lain: −3(a − 2) = (−3 × a) + (−3 × (−2)) = −3a + 6. Sekarang pakai cara yang sama untuk −2(y − 4).",
+            "status": "benar",
+            "tahap": 5,
+            "tahap_berikut": 6,
+            "tingkat": 2
+          }
+        },
+        {
+          "pesan": "terus?",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Tulis kesimpulanmu dalam satu kalimat. Apa yang kamu pelajari dari langkah ini?",
+            "status": null,
+            "tahap": 6,
+            "tahap_berikut": 6,
+            "tingkat": 2
+          }
+        }
+      ]
+    },
+    {
+      "langkah_id": "ml3-3",
+      "giliran": [
+        {
+          "pesan": "Beri contoh soal lain",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Contoh lain: 5a + 2 − 3a + 4 = (5a − 3a) + (2 + 4) = 2a + 6. Sekarang gabungkan hasil langkah 1 dan langkah 2 milikmu dengan cara yang sama.",
+            "status": null,
+            "tahap": 1,
+            "tahap_berikut": 2,
+            "tingkat": 1
+          }
+        },
+        {
+          "pesan": "",
+          "jawaban": "4y + 11 + x",
+          "harapan": {
+            "balasan": "Mesin sudah memeriksa: jawabanmu di kotak belum tepat. Tidak apa-apa, kita perbaiki bersama. Bagian yang sudah tepat: suku y, angka tanpa huruf (konstanta). Ada bagian yang seharusnya tidak muncul: suku x. Kelompokkan suku y bersama suku y, dan konstanta bersama konstanta.",
+            "status": "salah",
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 2
+          }
+        },
+        {
+          "pesan": "",
+          "jawaban": "4y + 11",
+          "harapan": {
+            "balasan": "Mesin sudah memeriksa: jawabanmu di kotak sudah benar. Hebat! Isi titik-titiknya: 6y − 2y = ...y dan 3 + 8 = .... Gabungkan keduanya.",
+            "status": "benar",
+            "tahap": 5,
+            "tahap_berikut": 6,
+            "tingkat": 2
+          }
+        }
+      ]
+    },
+    {
+      "langkah_id": "ml4-1",
+      "giliran": [
+        {
+          "pesan": "",
+          "jawaban": "4x + 2",
+          "harapan": {
+            "balasan": "Mesin sudah memeriksa: jawabanmu di kotak belum tepat. Tidak apa-apa, kita perbaiki bersama. Bagian yang sudah tepat: suku x. Bagian yang perlu dicek: angka tanpa huruf (konstanta). Kerjakan satu langkah saja, lalu tulis hasilnya di kotak jawaban.",
+            "status": "salah",
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 1
+          }
+        },
+        {
+          "pesan": "",
+          "jawaban": "K = 4s",
+          "harapan": {
+            "balasan": "Bagian yang perlu dicek: suku x, angka tanpa huruf (konstanta). Ada bagian yang seharusnya tidak muncul: suku s. Keliling persegi = 4 × sisi. Sisinya adalah (x + 2).",
+            "status": "salah",
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 1
+          }
+        },
+        {
+          "pesan": "",
+          "jawaban": "4 kali sisi?",
+          "harapan": {
+            "balasan": "Mesin belum bisa membaca tulisanmu. Coba tulis seperti contoh penulisan di kotak jawaban. Tulis K = 4 × ( ... ). Isi kurungnya dengan panjang sisi persegi.",
+            "status": "format",
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 1
+          }
+        },
+        {
+          "pesan": "",
+          "jawaban": "4(x + 2)",
+          "harapan": {
+            "balasan": "Mesin sudah memeriksa: jawabanmu di kotak sudah benar. Hebat! Periksa lagi: apakah hasilmu masuk akal? Cek tanda dan satuannya.",
+            "status": "benar",
+            "tahap": 5,
+            "tahap_berikut": 6,
+            "tingkat": 1
+          }
+        }
+      ]
+    },
+    {
+      "langkah_id": "ml4-2",
+      "giliran": [
+        {
+          "pesan": "",
+          "jawaban": "7",
+          "harapan": {
+            "balasan": "Mesin sudah memeriksa: jawabanmu di kotak belum tepat. Tidak apa-apa, kita perbaiki bersama. Kerjakan satu langkah saja, lalu tulis hasilnya di kotak jawaban.",
+            "status": "salah",
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 1
+          }
+        },
+        {
+          "pesan": "bingung",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Hitung sisinya dulu: x + 2 dengan x = 5. Lalu kalikan 4.",
+            "status": null,
+            "tahap": 4,
+            "tahap_berikut": 4,
+            "tingkat": 1
+          }
+        },
+        {
+          "pesan": "",
+          "jawaban": "28 cm",
+          "harapan": {
+            "balasan": "Mesin sudah memeriksa: jawabanmu di kotak sudah benar. Hebat! Hitung sisinya: 5 + 2 = .... Lalu kalikan hasilnya dengan 4.",
+            "status": "benar",
+            "tahap": 5,
+            "tahap_berikut": 6,
+            "tingkat": 2
+          }
+        }
+      ]
+    },
+    {
+      "langkah_id": "ml1-1",
+      "giliran": [
+        {
+          "pesan": "aku bingung mulai dari mana",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Coba baca soalnya lagi. Apa yang diketahui, dan apa yang ditanyakan?",
+            "status": null,
+            "tahap": 1,
+            "tahap_berikut": 2,
+            "tingkat": 1
+          }
+        },
+        {
+          "pesan": "",
+          "jawaban": "2x: koefisien 2, pangkat 1",
+          "harapan": {
+            "balasan": "Jawaban penjelasanmu nanti diperiksa guru. Koefisien = angka di depan huruf. Jika pangkat tidak ditulis, pangkatnya 1.",
+            "status": "manual",
+            "tahap": 5,
+            "tahap_berikut": 6,
+            "tingkat": 2
+          }
+        },
+        {
+          "pesan": "terus apa?",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Tulis dengan pola: \"2x: koefisien ..., variabel ..., pangkat ...\". Lakukan juga untuk 2x².",
+            "status": null,
+            "tahap": 6,
+            "tahap_berikut": 6,
+            "tingkat": 2
+          }
+        }
+      ]
+    },
+    {
+      "langkah_id": "ml2-4",
+      "giliran": [
+        {
+          "pesan": "contoh dong",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Contoh lain untuk 2n + 3: \"Harga 1 apel n rupiah. Sinta membeli 2 apel dan membayar parkir Rp3. Total uangnya 2n + 3 rupiah.\" Sekarang susun ceritamu untuk 3x + 5.",
+            "status": null,
+            "tahap": 1,
+            "tahap_berikut": 2,
+            "tingkat": 1
+          }
+        },
+        {
+          "pesan": "bingung",
+          "jawaban": "",
+          "harapan": {
+            "balasan": "Tulis arti x, lalu cerita 3x, lalu tambahan 5. Tutup dengan kalimat \"Total ... adalah 3x + 5\".",
+            "status": null,
+            "tahap": 2,
+            "tahap_berikut": 3,
+            "tingkat": 2
+          }
+        }
+      ]
+    }
+  ]
+}

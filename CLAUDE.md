@@ -20,6 +20,8 @@ jelaskan dengan bahasa sederhana dan tulis perintah lengkap yang tinggal disalin
 | `npm run test:api` | pytest backend + mesin Python (kasus bersama yang sama) |
 | `npm run audit-clt` | Laporan aturan CLT untuk bab 1–8 (aturan yang sama juga tes wajib di `npm test`) |
 | `npm run check` | Semua tes + build + uji browser |
+| `npm run kasus-uraian` | Membuat ulang kasus penilaian latihan/kuis untuk mesin Python (wajib setelah mengubah soal) |
+| `npm run kasus-asisten` | Membuat ulang skenario asisten tanpa AI dari mesin Python (wajib setelah mengubah teks asisten) |
 | `npm run cek-ai` | Mengecek kunci Gemini di `apps/api/.env` (kunci tidak ditampilkan) |
 | Backend | `cd apps\api` lalu `.venv\Scripts\python -m uvicorn main:app --reload --port 8000` |
 
@@ -33,7 +35,7 @@ Pertama kali menyiapkan backend: `cd apps\api`, `py -3 -m venv .venv`, `.venv\Sc
 5. Setiap modul mencantumkan kode temuan (`kode`) yang dijawabnya; semua kode di `content/temuan.json` harus tercakup.
 6. Privasi anak: tidak menyimpan e-mail, nomor HP, tanggal lahir, atau nama lengkap. Login = nama panggilan + kelas, disimpan di perangkat. Dokumen penelitian (berisi nama siswa) hanya di `data-penelitian/` (di-.gitignore).
 7. Bahasa Indonesia sederhana untuk siswa 13–14 tahun; angka format Indonesia (koma desimal, titik ribuan); status benar/salah selalu ikon + teks, bukan warna saja.
-8. Dua mesin (Python dan JavaScript) harus identik; setiap perubahan diterapkan di keduanya dan ditambahkan ke `tests/fixtures/mesin-kasus.json`.
+8. Dua mesin (Python dan JavaScript) harus identik; setiap perubahan diterapkan di keduanya. Pasangan: algebra.js↔aljabar.py, literasi.js↔literasi.py, grading.js↔penilaian.py, clt.js↔clt.py, asisten.js↔asisten.py (tanpa AI). Fixture: `tests/fixtures/` (mesin-kasus, uraian-kasus, asisten-kasus). Teks asisten bersama di `content/rmt.json`.
 9. Jangan mengarang data penelitian. Soal manual (penjelasan) tidak diberi skor otomatis palsu; diperiksa guru dengan rubrik.
 
 ## Asisten Belajar AI (Tahap 4) — `apps/api/asisten.py`, `src/components/Asisten.jsx`, `content/rmt.json`

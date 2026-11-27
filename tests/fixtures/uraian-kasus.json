@@ -1,0 +1,3909 @@
+{
+  "keterangan": "Dibuat oleh scripts/kasus-uraian.mjs dari semua soal latihan dan kuis. Mesin Python harus memberi hasil yang sama.",
+  "uraian": [
+    {
+      "soal": {
+        "id": "l1-4",
+        "tipe": "angka",
+        "kunci": "−11",
+        "nilai": -11
+      },
+      "jawaban": "−11",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l1-4",
+        "tipe": "angka",
+        "kunci": "−11",
+        "nilai": -11
+      },
+      "jawaban": "-11",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l1-4",
+        "tipe": "angka",
+        "kunci": "−11",
+        "nilai": -11
+      },
+      "jawaban": "-11 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l1-4",
+        "tipe": "angka",
+        "kunci": "−11",
+        "nilai": -11
+      },
+      "jawaban": "x",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l1-4",
+        "tipe": "angka",
+        "kunci": "−11",
+        "nilai": -11
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l1-4",
+        "tipe": "angka",
+        "kunci": "−11",
+        "nilai": -11
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l1-5",
+        "tipe": "angka",
+        "kunci": "4",
+        "nilai": 4
+      },
+      "jawaban": "4",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l1-5",
+        "tipe": "angka",
+        "kunci": "4",
+        "nilai": 4
+      },
+      "jawaban": "4",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l1-5",
+        "tipe": "angka",
+        "kunci": "4",
+        "nilai": 4
+      },
+      "jawaban": "4 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l1-5",
+        "tipe": "angka",
+        "kunci": "4",
+        "nilai": 4
+      },
+      "jawaban": "x",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l1-5",
+        "tipe": "angka",
+        "kunci": "4",
+        "nilai": 4
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l1-5",
+        "tipe": "angka",
+        "kunci": "4",
+        "nilai": 4
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l1-6",
+        "tipe": "manual",
+        "kunci": "Variabel adalah huruf yang mewakili bilangan yang belum diketahui, contohnya x. Konstanta adalah suku yang hanya berupa bilangan tanpa variabel, contohnya 7."
+      },
+      "jawaban": "Menurut saya karena pangkatnya berbeda.",
+      "status": "manual"
+    },
+    {
+      "soal": {
+        "id": "l1-6",
+        "tipe": "manual",
+        "kunci": "Variabel adalah huruf yang mewakili bilangan yang belum diketahui, contohnya x. Konstanta adalah suku yang hanya berupa bilangan tanpa variabel, contohnya 7."
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l2-4",
+        "tipe": "angka",
+        "kunci": "4",
+        "nilai": 4
+      },
+      "jawaban": "4",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l2-4",
+        "tipe": "angka",
+        "kunci": "4",
+        "nilai": 4
+      },
+      "jawaban": "4",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l2-4",
+        "tipe": "angka",
+        "kunci": "4",
+        "nilai": 4
+      },
+      "jawaban": "4 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l2-4",
+        "tipe": "angka",
+        "kunci": "4",
+        "nilai": 4
+      },
+      "jawaban": "x",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l2-4",
+        "tipe": "angka",
+        "kunci": "4",
+        "nilai": 4
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l2-4",
+        "tipe": "angka",
+        "kunci": "4",
+        "nilai": 4
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l2-5",
+        "tipe": "ekspresi",
+        "kunci": "7m"
+      },
+      "jawaban": "7m",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l2-5",
+        "tipe": "ekspresi",
+        "kunci": "7m"
+      },
+      "jawaban": "7m",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l2-5",
+        "tipe": "ekspresi",
+        "kunci": "7m"
+      },
+      "jawaban": "(7m) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l2-5",
+        "tipe": "ekspresi",
+        "kunci": "7m"
+      },
+      "jawaban": "7m + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l2-5",
+        "tipe": "ekspresi",
+        "kunci": "7m"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l2-5",
+        "tipe": "ekspresi",
+        "kunci": "7m"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l2-6",
+        "tipe": "manual",
+        "kunci": "2x dan 2x² bukan suku sejenis karena pangkat variabelnya berbeda: x berpangkat 1, sedangkan x² berpangkat 2. Syarat suku sejenis adalah variabel dan pangkatnya sama; koefisien tidak menentukan."
+      },
+      "jawaban": "Menurut saya karena pangkatnya berbeda.",
+      "status": "manual"
+    },
+    {
+      "soal": {
+        "id": "l2-6",
+        "tipe": "manual",
+        "kunci": "2x dan 2x² bukan suku sejenis karena pangkat variabelnya berbeda: x berpangkat 1, sedangkan x² berpangkat 2. Syarat suku sejenis adalah variabel dan pangkatnya sama; koefisien tidak menentukan."
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l3-4",
+        "tipe": "ekspresi",
+        "kunci": "12y"
+      },
+      "jawaban": "12y",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l3-4",
+        "tipe": "ekspresi",
+        "kunci": "12y"
+      },
+      "jawaban": "12y",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l3-4",
+        "tipe": "ekspresi",
+        "kunci": "12y"
+      },
+      "jawaban": "(12y) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l3-4",
+        "tipe": "ekspresi",
+        "kunci": "12y"
+      },
+      "jawaban": "12y + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l3-4",
+        "tipe": "ekspresi",
+        "kunci": "12y"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l3-4",
+        "tipe": "ekspresi",
+        "kunci": "12y"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l3-5",
+        "tipe": "ekspresi",
+        "kunci": "4m − 3n"
+      },
+      "jawaban": "4m − 3n",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l3-5",
+        "tipe": "ekspresi",
+        "kunci": "4m − 3n"
+      },
+      "jawaban": "4m−3n",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l3-5",
+        "tipe": "ekspresi",
+        "kunci": "4m − 3n"
+      },
+      "jawaban": "(4m − 3n) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l3-5",
+        "tipe": "ekspresi",
+        "kunci": "4m − 3n"
+      },
+      "jawaban": "4m − 3n + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l3-5",
+        "tipe": "ekspresi",
+        "kunci": "4m − 3n"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l3-5",
+        "tipe": "ekspresi",
+        "kunci": "4m − 3n"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l3-6",
+        "tipe": "ekspresi",
+        "kunci": "5a² + 4a − 2"
+      },
+      "jawaban": "5a² + 4a − 2",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l3-6",
+        "tipe": "ekspresi",
+        "kunci": "5a² + 4a − 2"
+      },
+      "jawaban": "5a²+4a−2",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l3-6",
+        "tipe": "ekspresi",
+        "kunci": "5a² + 4a − 2"
+      },
+      "jawaban": "(5a² + 4a − 2) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l3-6",
+        "tipe": "ekspresi",
+        "kunci": "5a² + 4a − 2"
+      },
+      "jawaban": "5a² + 4a − 2 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l3-6",
+        "tipe": "ekspresi",
+        "kunci": "5a² + 4a − 2"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l3-6",
+        "tipe": "ekspresi",
+        "kunci": "5a² + 4a − 2"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l4-4",
+        "tipe": "ekspresi",
+        "kunci": "5p"
+      },
+      "jawaban": "5p",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l4-4",
+        "tipe": "ekspresi",
+        "kunci": "5p"
+      },
+      "jawaban": "5p",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l4-4",
+        "tipe": "ekspresi",
+        "kunci": "5p"
+      },
+      "jawaban": "(5p) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l4-4",
+        "tipe": "ekspresi",
+        "kunci": "5p"
+      },
+      "jawaban": "5p + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l4-4",
+        "tipe": "ekspresi",
+        "kunci": "5p"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l4-4",
+        "tipe": "ekspresi",
+        "kunci": "5p"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l4-5",
+        "tipe": "ekspresi",
+        "kunci": "4x − 5y"
+      },
+      "jawaban": "4x − 5y",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l4-5",
+        "tipe": "ekspresi",
+        "kunci": "4x − 5y"
+      },
+      "jawaban": "4x−5y",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l4-5",
+        "tipe": "ekspresi",
+        "kunci": "4x − 5y"
+      },
+      "jawaban": "(4x − 5y) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l4-5",
+        "tipe": "ekspresi",
+        "kunci": "4x − 5y"
+      },
+      "jawaban": "4x − 5y + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l4-5",
+        "tipe": "ekspresi",
+        "kunci": "4x − 5y"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l4-5",
+        "tipe": "ekspresi",
+        "kunci": "4x − 5y"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l4-6",
+        "tipe": "ekspresi",
+        "kunci": "3a² + 5a − 6"
+      },
+      "jawaban": "3a² + 5a − 6",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l4-6",
+        "tipe": "ekspresi",
+        "kunci": "3a² + 5a − 6"
+      },
+      "jawaban": "3a²+5a−6",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l4-6",
+        "tipe": "ekspresi",
+        "kunci": "3a² + 5a − 6"
+      },
+      "jawaban": "(3a² + 5a − 6) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l4-6",
+        "tipe": "ekspresi",
+        "kunci": "3a² + 5a − 6"
+      },
+      "jawaban": "3a² + 5a − 6 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l4-6",
+        "tipe": "ekspresi",
+        "kunci": "3a² + 5a − 6"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l4-6",
+        "tipe": "ekspresi",
+        "kunci": "3a² + 5a − 6"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l5-4",
+        "tipe": "ekspresi",
+        "kunci": "10y − 15"
+      },
+      "jawaban": "10y − 15",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l5-4",
+        "tipe": "ekspresi",
+        "kunci": "10y − 15"
+      },
+      "jawaban": "10y−15",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l5-4",
+        "tipe": "ekspresi",
+        "kunci": "10y − 15"
+      },
+      "jawaban": "(10y − 15) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l5-4",
+        "tipe": "ekspresi",
+        "kunci": "10y − 15"
+      },
+      "jawaban": "10y − 15 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l5-4",
+        "tipe": "ekspresi",
+        "kunci": "10y − 15"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l5-4",
+        "tipe": "ekspresi",
+        "kunci": "10y − 15"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l5-5",
+        "tipe": "ekspresi",
+        "kunci": "12ab"
+      },
+      "jawaban": "12ab",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l5-5",
+        "tipe": "ekspresi",
+        "kunci": "12ab"
+      },
+      "jawaban": "12ab",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l5-5",
+        "tipe": "ekspresi",
+        "kunci": "12ab"
+      },
+      "jawaban": "(12ab) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l5-5",
+        "tipe": "ekspresi",
+        "kunci": "12ab"
+      },
+      "jawaban": "12ab + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l5-5",
+        "tipe": "ekspresi",
+        "kunci": "12ab"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l5-5",
+        "tipe": "ekspresi",
+        "kunci": "12ab"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l5-6",
+        "tipe": "ekspresi",
+        "kunci": "3x² − 12x"
+      },
+      "jawaban": "3x² − 12x",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l5-6",
+        "tipe": "ekspresi",
+        "kunci": "3x² − 12x"
+      },
+      "jawaban": "3x²−12x",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l5-6",
+        "tipe": "ekspresi",
+        "kunci": "3x² − 12x"
+      },
+      "jawaban": "(3x² − 12x) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l5-6",
+        "tipe": "ekspresi",
+        "kunci": "3x² − 12x"
+      },
+      "jawaban": "3x² − 12x + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l5-6",
+        "tipe": "ekspresi",
+        "kunci": "3x² − 12x"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l5-6",
+        "tipe": "ekspresi",
+        "kunci": "3x² − 12x"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l6-4",
+        "tipe": "ekspresi",
+        "kunci": "3a"
+      },
+      "jawaban": "3a",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l6-4",
+        "tipe": "ekspresi",
+        "kunci": "3a"
+      },
+      "jawaban": "3a",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l6-4",
+        "tipe": "ekspresi",
+        "kunci": "3a"
+      },
+      "jawaban": "(3a) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l6-4",
+        "tipe": "ekspresi",
+        "kunci": "3a"
+      },
+      "jawaban": "3a + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l6-4",
+        "tipe": "ekspresi",
+        "kunci": "3a"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l6-4",
+        "tipe": "ekspresi",
+        "kunci": "3a"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l6-5",
+        "tipe": "ekspresi",
+        "kunci": "3x²"
+      },
+      "jawaban": "3x²",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l6-5",
+        "tipe": "ekspresi",
+        "kunci": "3x²"
+      },
+      "jawaban": "3x²",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l6-5",
+        "tipe": "ekspresi",
+        "kunci": "3x²"
+      },
+      "jawaban": "(3x²) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l6-5",
+        "tipe": "ekspresi",
+        "kunci": "3x²"
+      },
+      "jawaban": "3x² + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l6-5",
+        "tipe": "ekspresi",
+        "kunci": "3x²"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l6-5",
+        "tipe": "ekspresi",
+        "kunci": "3x²"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l6-6",
+        "tipe": "ekspresi",
+        "kunci": "2m + 3"
+      },
+      "jawaban": "2m + 3",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l6-6",
+        "tipe": "ekspresi",
+        "kunci": "2m + 3"
+      },
+      "jawaban": "2m+3",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l6-6",
+        "tipe": "ekspresi",
+        "kunci": "2m + 3"
+      },
+      "jawaban": "(2m + 3) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l6-6",
+        "tipe": "ekspresi",
+        "kunci": "2m + 3"
+      },
+      "jawaban": "2m + 3 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l6-6",
+        "tipe": "ekspresi",
+        "kunci": "2m + 3"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l6-6",
+        "tipe": "ekspresi",
+        "kunci": "2m + 3"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l7-4",
+        "tipe": "ekspresi",
+        "kunci": "3a + 7"
+      },
+      "jawaban": "3a + 7",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l7-4",
+        "tipe": "ekspresi",
+        "kunci": "3a + 7"
+      },
+      "jawaban": "3a+7",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l7-4",
+        "tipe": "ekspresi",
+        "kunci": "3a + 7"
+      },
+      "jawaban": "(3a + 7) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l7-4",
+        "tipe": "ekspresi",
+        "kunci": "3a + 7"
+      },
+      "jawaban": "3a + 7 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l7-4",
+        "tipe": "ekspresi",
+        "kunci": "3a + 7"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l7-4",
+        "tipe": "ekspresi",
+        "kunci": "3a + 7"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l7-5",
+        "tipe": "ekspresi",
+        "kunci": "x + 8"
+      },
+      "jawaban": "x + 8",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l7-5",
+        "tipe": "ekspresi",
+        "kunci": "x + 8"
+      },
+      "jawaban": "x+8",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l7-5",
+        "tipe": "ekspresi",
+        "kunci": "x + 8"
+      },
+      "jawaban": "(x + 8) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l7-5",
+        "tipe": "ekspresi",
+        "kunci": "x + 8"
+      },
+      "jawaban": "x + 8 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l7-5",
+        "tipe": "ekspresi",
+        "kunci": "x + 8"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l7-5",
+        "tipe": "ekspresi",
+        "kunci": "x + 8"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l7-6",
+        "tipe": "ekspresi",
+        "kunci": "8y − 3"
+      },
+      "jawaban": "8y − 3",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l7-6",
+        "tipe": "ekspresi",
+        "kunci": "8y − 3"
+      },
+      "jawaban": "8y−3",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l7-6",
+        "tipe": "ekspresi",
+        "kunci": "8y − 3"
+      },
+      "jawaban": "(8y − 3) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l7-6",
+        "tipe": "ekspresi",
+        "kunci": "8y − 3"
+      },
+      "jawaban": "8y − 3 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l7-6",
+        "tipe": "ekspresi",
+        "kunci": "8y − 3"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l7-6",
+        "tipe": "ekspresi",
+        "kunci": "8y − 3"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l8-4",
+        "tipe": "ekspresi",
+        "kunci": "5k − 3"
+      },
+      "jawaban": "5k − 3",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l8-4",
+        "tipe": "ekspresi",
+        "kunci": "5k − 3"
+      },
+      "jawaban": "5k−3",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l8-4",
+        "tipe": "ekspresi",
+        "kunci": "5k − 3"
+      },
+      "jawaban": "(5k − 3) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "l8-4",
+        "tipe": "ekspresi",
+        "kunci": "5k − 3"
+      },
+      "jawaban": "5k − 3 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-4",
+        "tipe": "ekspresi",
+        "kunci": "5k − 3"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l8-4",
+        "tipe": "ekspresi",
+        "kunci": "5k − 3"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l8-5",
+        "tipe": "angka",
+        "kunci": "Rp45.000",
+        "nilai": 45000
+      },
+      "jawaban": "Rp45.000",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l8-5",
+        "tipe": "angka",
+        "kunci": "Rp45.000",
+        "nilai": 45000
+      },
+      "jawaban": "45000",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l8-5",
+        "tipe": "angka",
+        "kunci": "Rp45.000",
+        "nilai": 45000
+      },
+      "jawaban": "45000 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-5",
+        "tipe": "angka",
+        "kunci": "Rp45.000",
+        "nilai": 45000
+      },
+      "jawaban": "x",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-5",
+        "tipe": "angka",
+        "kunci": "Rp45.000",
+        "nilai": 45000
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l8-5",
+        "tipe": "angka",
+        "kunci": "Rp45.000",
+        "nilai": 45000
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "l8-6",
+        "tipe": "angka",
+        "kunci": "28 cm",
+        "nilai": 28
+      },
+      "jawaban": "28 cm",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l8-6",
+        "tipe": "angka",
+        "kunci": "28 cm",
+        "nilai": 28
+      },
+      "jawaban": "28",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l8-6",
+        "tipe": "angka",
+        "kunci": "28 cm",
+        "nilai": 28
+      },
+      "jawaban": "28 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-6",
+        "tipe": "angka",
+        "kunci": "28 cm",
+        "nilai": 28
+      },
+      "jawaban": "x",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-6",
+        "tipe": "angka",
+        "kunci": "28 cm",
+        "nilai": 28
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l8-6",
+        "tipe": "angka",
+        "kunci": "28 cm",
+        "nilai": 28
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "u1",
+        "tipe": "angka",
+        "kunci": "−5",
+        "nilai": -5
+      },
+      "jawaban": "−5",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u1",
+        "tipe": "angka",
+        "kunci": "−5",
+        "nilai": -5
+      },
+      "jawaban": "-5",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u1",
+        "tipe": "angka",
+        "kunci": "−5",
+        "nilai": -5
+      },
+      "jawaban": "-5 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u1",
+        "tipe": "angka",
+        "kunci": "−5",
+        "nilai": -5
+      },
+      "jawaban": "x",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u1",
+        "tipe": "angka",
+        "kunci": "−5",
+        "nilai": -5
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "u1",
+        "tipe": "angka",
+        "kunci": "−5",
+        "nilai": -5
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "u2",
+        "tipe": "angka",
+        "kunci": "5",
+        "nilai": 5
+      },
+      "jawaban": "5",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u2",
+        "tipe": "angka",
+        "kunci": "5",
+        "nilai": 5
+      },
+      "jawaban": "5",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u2",
+        "tipe": "angka",
+        "kunci": "5",
+        "nilai": 5
+      },
+      "jawaban": "5 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u2",
+        "tipe": "angka",
+        "kunci": "5",
+        "nilai": 5
+      },
+      "jawaban": "x",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u2",
+        "tipe": "angka",
+        "kunci": "5",
+        "nilai": 5
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "u2",
+        "tipe": "angka",
+        "kunci": "5",
+        "nilai": 5
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "u3",
+        "tipe": "ekspresi",
+        "kunci": "8x − 4y"
+      },
+      "jawaban": "8x − 4y",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u3",
+        "tipe": "ekspresi",
+        "kunci": "8x − 4y"
+      },
+      "jawaban": "8x−4y",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u3",
+        "tipe": "ekspresi",
+        "kunci": "8x − 4y"
+      },
+      "jawaban": "(8x − 4y) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "u3",
+        "tipe": "ekspresi",
+        "kunci": "8x − 4y"
+      },
+      "jawaban": "8x − 4y + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u3",
+        "tipe": "ekspresi",
+        "kunci": "8x − 4y"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "u3",
+        "tipe": "ekspresi",
+        "kunci": "8x − 4y"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "u4",
+        "tipe": "ekspresi",
+        "kunci": "3m² + 5m"
+      },
+      "jawaban": "3m² + 5m",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u4",
+        "tipe": "ekspresi",
+        "kunci": "3m² + 5m"
+      },
+      "jawaban": "3m²+5m",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u4",
+        "tipe": "ekspresi",
+        "kunci": "3m² + 5m"
+      },
+      "jawaban": "(3m² + 5m) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "u4",
+        "tipe": "ekspresi",
+        "kunci": "3m² + 5m"
+      },
+      "jawaban": "3m² + 5m + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u4",
+        "tipe": "ekspresi",
+        "kunci": "3m² + 5m"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "u4",
+        "tipe": "ekspresi",
+        "kunci": "3m² + 5m"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "u5",
+        "tipe": "ekspresi",
+        "kunci": "4a + 3"
+      },
+      "jawaban": "4a + 3",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u5",
+        "tipe": "ekspresi",
+        "kunci": "4a + 3"
+      },
+      "jawaban": "4a+3",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u5",
+        "tipe": "ekspresi",
+        "kunci": "4a + 3"
+      },
+      "jawaban": "(4a + 3) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "u5",
+        "tipe": "ekspresi",
+        "kunci": "4a + 3"
+      },
+      "jawaban": "4a + 3 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u5",
+        "tipe": "ekspresi",
+        "kunci": "4a + 3"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "u5",
+        "tipe": "ekspresi",
+        "kunci": "4a + 3"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "u6",
+        "tipe": "ekspresi",
+        "kunci": "−8x + 10"
+      },
+      "jawaban": "−8x + 10",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u6",
+        "tipe": "ekspresi",
+        "kunci": "−8x + 10"
+      },
+      "jawaban": "−8x+10",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u6",
+        "tipe": "ekspresi",
+        "kunci": "−8x + 10"
+      },
+      "jawaban": "(−8x + 10) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "u6",
+        "tipe": "ekspresi",
+        "kunci": "−8x + 10"
+      },
+      "jawaban": "−8x + 10 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u6",
+        "tipe": "ekspresi",
+        "kunci": "−8x + 10"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "u6",
+        "tipe": "ekspresi",
+        "kunci": "−8x + 10"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "u7",
+        "tipe": "ekspresi",
+        "kunci": "x² + 5x + 4"
+      },
+      "jawaban": "x² + 5x + 4",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u7",
+        "tipe": "ekspresi",
+        "kunci": "x² + 5x + 4"
+      },
+      "jawaban": "x²+5x+4",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u7",
+        "tipe": "ekspresi",
+        "kunci": "x² + 5x + 4"
+      },
+      "jawaban": "(x² + 5x + 4) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "u7",
+        "tipe": "ekspresi",
+        "kunci": "x² + 5x + 4"
+      },
+      "jawaban": "x² + 5x + 4 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u7",
+        "tipe": "ekspresi",
+        "kunci": "x² + 5x + 4"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "u7",
+        "tipe": "ekspresi",
+        "kunci": "x² + 5x + 4"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "u8",
+        "tipe": "ekspresi",
+        "kunci": "3x − 2"
+      },
+      "jawaban": "3x − 2",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u8",
+        "tipe": "ekspresi",
+        "kunci": "3x − 2"
+      },
+      "jawaban": "3x−2",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u8",
+        "tipe": "ekspresi",
+        "kunci": "3x − 2"
+      },
+      "jawaban": "(3x − 2) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "u8",
+        "tipe": "ekspresi",
+        "kunci": "3x − 2"
+      },
+      "jawaban": "3x − 2 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u8",
+        "tipe": "ekspresi",
+        "kunci": "3x − 2"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "u8",
+        "tipe": "ekspresi",
+        "kunci": "3x − 2"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "u9",
+        "tipe": "ekspresi",
+        "kunci": "4y + 11"
+      },
+      "jawaban": "4y + 11",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u9",
+        "tipe": "ekspresi",
+        "kunci": "4y + 11"
+      },
+      "jawaban": "4y+11",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u9",
+        "tipe": "ekspresi",
+        "kunci": "4y + 11"
+      },
+      "jawaban": "(4y + 11) * 1",
+      "status": "setara"
+    },
+    {
+      "soal": {
+        "id": "u9",
+        "tipe": "ekspresi",
+        "kunci": "4y + 11"
+      },
+      "jawaban": "4y + 11 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u9",
+        "tipe": "ekspresi",
+        "kunci": "4y + 11"
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "u9",
+        "tipe": "ekspresi",
+        "kunci": "4y + 11"
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "u10",
+        "tipe": "angka",
+        "kunci": "10",
+        "nilai": 10
+      },
+      "jawaban": "10",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u10",
+        "tipe": "angka",
+        "kunci": "10",
+        "nilai": 10
+      },
+      "jawaban": "10",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u10",
+        "tipe": "angka",
+        "kunci": "10",
+        "nilai": 10
+      },
+      "jawaban": "10 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u10",
+        "tipe": "angka",
+        "kunci": "10",
+        "nilai": 10
+      },
+      "jawaban": "x",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u10",
+        "tipe": "angka",
+        "kunci": "10",
+        "nilai": 10
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "u10",
+        "tipe": "angka",
+        "kunci": "10",
+        "nilai": 10
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "u11",
+        "tipe": "angka",
+        "kunci": "Rp17.000",
+        "nilai": 17000
+      },
+      "jawaban": "Rp17.000",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u11",
+        "tipe": "angka",
+        "kunci": "Rp17.000",
+        "nilai": 17000
+      },
+      "jawaban": "17000",
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "u11",
+        "tipe": "angka",
+        "kunci": "Rp17.000",
+        "nilai": 17000
+      },
+      "jawaban": "17000 + 1",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u11",
+        "tipe": "angka",
+        "kunci": "Rp17.000",
+        "nilai": 17000
+      },
+      "jawaban": "x",
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "u11",
+        "tipe": "angka",
+        "kunci": "Rp17.000",
+        "nilai": 17000
+      },
+      "jawaban": "",
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "u11",
+        "tipe": "angka",
+        "kunci": "Rp17.000",
+        "nilai": 17000
+      },
+      "jawaban": "??",
+      "status": "format"
+    },
+    {
+      "soal": {
+        "id": "u12",
+        "tipe": "manual",
+        "kunci": "Contoh: \"Harga 1 pensil x rupiah. Budi membeli 3 pensil dan membayar ongkos plastik Rp5. Total uang yang dikeluarkan Budi adalah 3x + 5.\" Di sini x adalah harga 1 pensil."
+      },
+      "jawaban": "Menurut saya karena pangkatnya berbeda.",
+      "status": "manual"
+    },
+    {
+      "soal": {
+        "id": "u12",
+        "tipe": "manual",
+        "kunci": "Contoh: \"Harga 1 pensil x rupiah. Budi membeli 3 pensil dan membayar ongkos plastik Rp5. Total uang yang dikeluarkan Budi adalah 3x + 5.\" Di sini x adalah harga 1 pensil."
+      },
+      "jawaban": "",
+      "status": "kosong"
+    }
+  ],
+  "pg": [
+    {
+      "soal": {
+        "id": "l1-1",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l1-1",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l1-1",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l1-1",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l1-1",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l1-2",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l1-2",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l1-2",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l1-2",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l1-2",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l1-3",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l1-3",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l1-3",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l1-3",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l1-3",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l2-1",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l2-1",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l2-1",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l2-1",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l2-1",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l2-2",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l2-2",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l2-2",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l2-2",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l2-2",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l2-3",
+        "jawaban": 2
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l2-3",
+        "jawaban": 2
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l2-3",
+        "jawaban": 2
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l2-3",
+        "jawaban": 2
+      },
+      "pilihan": 2,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l2-3",
+        "jawaban": 2
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l3-1",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l3-1",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l3-1",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l3-1",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l3-1",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l3-2",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l3-2",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l3-2",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l3-2",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l3-2",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l3-3",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l3-3",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l3-3",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l3-3",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l3-3",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l4-1",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l4-1",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l4-1",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l4-1",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l4-1",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l4-2",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l4-2",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l4-2",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l4-2",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l4-2",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l4-3",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l4-3",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l4-3",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l4-3",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l4-3",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l5-1",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l5-1",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l5-1",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l5-1",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l5-1",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l5-2",
+        "jawaban": 2
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l5-2",
+        "jawaban": 2
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l5-2",
+        "jawaban": 2
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l5-2",
+        "jawaban": 2
+      },
+      "pilihan": 2,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l5-2",
+        "jawaban": 2
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l5-3",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l5-3",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l5-3",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l5-3",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l5-3",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l6-1",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l6-1",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l6-1",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l6-1",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l6-1",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l6-2",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l6-2",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l6-2",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l6-2",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l6-2",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l6-3",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l6-3",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l6-3",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l6-3",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l6-3",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l7-1",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l7-1",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l7-1",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l7-1",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l7-1",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l7-2",
+        "jawaban": 3
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l7-2",
+        "jawaban": 3
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l7-2",
+        "jawaban": 3
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l7-2",
+        "jawaban": 3
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l7-2",
+        "jawaban": 3
+      },
+      "pilihan": 3,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l7-3",
+        "jawaban": 2
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l7-3",
+        "jawaban": 2
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l7-3",
+        "jawaban": 2
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l7-3",
+        "jawaban": 2
+      },
+      "pilihan": 2,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l7-3",
+        "jawaban": 2
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-1",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l8-1",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-1",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l8-1",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-1",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-2",
+        "jawaban": 2
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l8-2",
+        "jawaban": 2
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-2",
+        "jawaban": 2
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-2",
+        "jawaban": 2
+      },
+      "pilihan": 2,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l8-2",
+        "jawaban": 2
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-3",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "l8-3",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "l8-3",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-3",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "l8-3",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k1-1",
+        "jawaban": 2
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k1-1",
+        "jawaban": 2
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k1-1",
+        "jawaban": 2
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k1-1",
+        "jawaban": 2
+      },
+      "pilihan": 2,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k1-1",
+        "jawaban": 2
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k1-2",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k1-2",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k1-2",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k1-2",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k1-2",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k1-3",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k1-3",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k1-3",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k1-3",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k1-3",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k2-1",
+        "jawaban": 2
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k2-1",
+        "jawaban": 2
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k2-1",
+        "jawaban": 2
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k2-1",
+        "jawaban": 2
+      },
+      "pilihan": 2,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k2-1",
+        "jawaban": 2
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k2-2",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k2-2",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k2-2",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k2-2",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k2-2",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k2-3",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k2-3",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k2-3",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k2-3",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k2-3",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k3-1",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k3-1",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k3-1",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k3-1",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k3-1",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k3-2",
+        "jawaban": 2
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k3-2",
+        "jawaban": 2
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k3-2",
+        "jawaban": 2
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k3-2",
+        "jawaban": 2
+      },
+      "pilihan": 2,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k3-2",
+        "jawaban": 2
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k3-3",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k3-3",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k3-3",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k3-3",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k3-3",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k4-1",
+        "jawaban": 2
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k4-1",
+        "jawaban": 2
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k4-1",
+        "jawaban": 2
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k4-1",
+        "jawaban": 2
+      },
+      "pilihan": 2,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k4-1",
+        "jawaban": 2
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k4-2",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k4-2",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k4-2",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k4-2",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k4-2",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k4-3",
+        "jawaban": 2
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k4-3",
+        "jawaban": 2
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k4-3",
+        "jawaban": 2
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k4-3",
+        "jawaban": 2
+      },
+      "pilihan": 2,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k4-3",
+        "jawaban": 2
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k5-1",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k5-1",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k5-1",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k5-1",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k5-1",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k5-2",
+        "jawaban": 2
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k5-2",
+        "jawaban": 2
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k5-2",
+        "jawaban": 2
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k5-2",
+        "jawaban": 2
+      },
+      "pilihan": 2,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k5-2",
+        "jawaban": 2
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k5-3",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k5-3",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k5-3",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k5-3",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k5-3",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k6-1",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k6-1",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k6-1",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k6-1",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k6-1",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k6-2",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k6-2",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k6-2",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k6-2",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k6-2",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k6-3",
+        "jawaban": 3
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k6-3",
+        "jawaban": 3
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k6-3",
+        "jawaban": 3
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k6-3",
+        "jawaban": 3
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k6-3",
+        "jawaban": 3
+      },
+      "pilihan": 3,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k7-1",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k7-1",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k7-1",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k7-1",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k7-1",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k7-2",
+        "jawaban": 2
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k7-2",
+        "jawaban": 2
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k7-2",
+        "jawaban": 2
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k7-2",
+        "jawaban": 2
+      },
+      "pilihan": 2,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k7-2",
+        "jawaban": 2
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k7-3",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k7-3",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k7-3",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k7-3",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k7-3",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k8-1",
+        "jawaban": 1
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k8-1",
+        "jawaban": 1
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k8-1",
+        "jawaban": 1
+      },
+      "pilihan": 1,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k8-1",
+        "jawaban": 1
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k8-1",
+        "jawaban": 1
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k8-2",
+        "jawaban": 0
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k8-2",
+        "jawaban": 0
+      },
+      "pilihan": 0,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k8-2",
+        "jawaban": 0
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k8-2",
+        "jawaban": 0
+      },
+      "pilihan": 2,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k8-2",
+        "jawaban": 0
+      },
+      "pilihan": 3,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k8-3",
+        "jawaban": 2
+      },
+      "pilihan": null,
+      "status": "kosong"
+    },
+    {
+      "soal": {
+        "id": "k8-3",
+        "jawaban": 2
+      },
+      "pilihan": 0,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k8-3",
+        "jawaban": 2
+      },
+      "pilihan": 1,
+      "status": "salah"
+    },
+    {
+      "soal": {
+        "id": "k8-3",
+        "jawaban": 2
+      },
+      "pilihan": 2,
+      "status": "benar"
+    },
+    {
+      "soal": {
+        "id": "k8-3",
+        "jawaban": 2
+      },
+      "pilihan": 3,
+      "status": "salah"
+    }
+  ],
+  "rekap": [
+    {
+      "hasil": [
+        {
+          "status": "benar"
+        },
+        {
+          "status": "benar"
+        },
+        {
+          "status": "salah"
+        },
+        {
+          "status": "kosong"
+        },
+        {
+          "status": "manual",
+          "manual": true
+        }
+      ],
+      "rekap": {
+        "total": 5,
+        "dinilai": 4,
+        "benar": 2,
+        "salah": 1,
+        "kosong": 1,
+        "manual": 1,
+        "nilai": 50
+      }
+    },
+    {
+      "hasil": [
+        {
+          "status": "benar"
+        },
+        {
+          "status": "setara"
+        },
+        {
+          "status": "format"
+        },
+        {
+          "status": "kosong"
+        }
+      ],
+      "rekap": {
+        "total": 4,
+        "dinilai": 4,
+        "benar": 1,
+        "salah": 2,
+        "kosong": 1,
+        "manual": 0,
+        "nilai": 25
+      }
+    },
+    {
+      "hasil": [
+        {
+          "status": "kosong"
+        },
+        {
+          "status": "kosong"
+        }
+      ],
+      "rekap": {
+        "total": 2,
+        "dinilai": 2,
+        "benar": 0,
+        "salah": 0,
+        "kosong": 2,
+        "manual": 0,
+        "nilai": 0
+      }
+    },
+    {
+      "hasil": [
+        {
+          "status": "manual",
+          "manual": true
+        }
+      ],
+      "rekap": {
+        "total": 1,
+        "dinilai": 0,
+        "benar": 0,
+        "salah": 0,
+        "kosong": 0,
+        "manual": 1,
+        "nilai": 0
+      }
+    }
+  ]
+}

@@ -14,7 +14,9 @@
     "check": "npm test && npm run test:api && npm run build && npm run e2e",
     "audit-clt": "node scripts/audit-clt.mjs",
     "test:api": "cd apps\\api && .venv\\Scripts\\python -m pytest -q -p no:warnings",
-    "cek-ai": "cd apps\\api && .venv\\Scripts\\python cek_ai.py"
+    "cek-ai": "cd apps\\api && .venv\\Scripts\\python cek_ai.py",
+    "kasus-uraian": "node scripts/kasus-uraian.mjs",
+    "kasus-asisten": "cd apps\\api && .venv\\Scripts\\python buat_kasus_asisten.py"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^5.3.0",

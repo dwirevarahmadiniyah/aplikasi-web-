@@ -236,3 +236,20 @@ def test_diagnosis_dikirim_ke_ai(monkeypatch):
     tanya(langkah_id="ml3-1", jawaban="6y + 1", pesan="ini benar?")
     assert "Bagian yang perlu dicek: angka tanpa huruf" in dikirim[0]["content"]
 
+
+KASUS_ASISTEN = json.loads((main.DIR_KONTEN.parent / "tests" / "fixtures" / "asisten-kasus.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("sk", KASUS_ASISTEN["skenario"], ids=lambda sk: sk["langkah_id"])
+def test_asisten_tanpa_ai_sama_dengan_kasus_bersama(sk):
+    l, soal = main.LANGKAH[sk["langkah_id"]], main.SOAL_DARI_LANGKAH[sk["langkah_id"]]
+    riwayat, tahap, tingkat = [], 1, 1
+    for g in sk["giliran"]:
+        j = asisten.jawab(soal, l, tahap, tingkat, g["pesan"], g["jawaban"], riwayat)
+        assert {k: j[k] for k in g["harapan"]} == g["harapan"]
+        assert not asisten.memuat_jawaban(j["balasan"], soal)
+        if g["pesan"]:
+            riwayat.append({"peran": "siswa", "teks": g["pesan"]})
+        riwayat.append({"peran": "asisten", "teks": j["balasan"]})
+        tahap, tingkat = j["tahap_berikut"], j["tingkat"]
+

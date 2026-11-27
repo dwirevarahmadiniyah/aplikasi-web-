@@ -1,12 +1,15 @@
 // Asisten Belajar (model RMT). Penilaian benar/salah tetap oleh MESIN di server;
 // AI hanya menyusun kalimat bimbingan dan tidak pernah memberi jawaban akhir.
 // Riwayat percakapan dikirim agar asisten tidak mengulang kalimat yang sama.
+// TANPA SERVER (GitHub Pages / server mati): memakai petunjuk bawaan dari src/utils/asisten.js,
+// yang identik dengan mesin Python ketika AI tidak dipakai.
 import { useState } from 'react'
 import { MessageCircle, Send, Lightbulb, Sparkles, X } from 'lucide-react'
 import Chibi from './Chibi.jsx'
 import { StatusBadge } from './Question.jsx'
 import { buddies } from '../data/buddies.js'
 import rmt from '../../content/rmt.json'
+import { jawabLokal } from '../utils/asisten.js'
 
 // Saat `npm run dev`, alamat /api diteruskan ke server Python (lihat vite.config.js).
 // Versi online butuh VITE_API_URL (diatur pada tahap online).
@@ -38,6 +41,7 @@ export default function Asisten({ langkah, jawaban }) {
   const [diperiksa, setDiperiksa] = useState('') // jawaban terakhir yang sudah diperiksa mesin
   const [sibuk, setSibuk] = useState(false)
   const [galat, setGalat] = useState('')
+  const [mode, setMode] = useState(API_URL === null ? 'lokal' : 'server') // 'server' = dengan AI bila tersedia
   const buddy = buddies[2]
 
   if (!buka) {
@@ -56,20 +60,36 @@ export default function Asisten({ langkah, jawaban }) {
     const riwayat = pesan.slice(-20).map((m) => ({ peran: m.dari, teks: m.teks.slice(0, 600) }))
     if (teks) setPesan((p) => [...p, { dari: 'siswa', teks }])
     setInput('')
+    const isi = { langkah, tahap, tingkat: tingkatDiminta, pesan: teks, jawaban: jawabanBaru, riwayat }
     try {
-      const r = await fetch(`${API_URL}/api/asisten`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ siswa_id: idPerangkat(), langkah_id: langkah.id, tahap, tingkat: tingkatDiminta, pesan: teks, jawaban: jawabanBaru, riwayat }),
-      })
-      const data = await r.json().catch(() => ({}))
-      if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Asisten belum tersambung.')
+      let data
+      if (mode === 'lokal') {
+        data = jawabLokal(isi)
+      } else {
+        let r
+        try {
+          r = await fetch(`${API_URL}/api/asisten`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ siswa_id: idPerangkat(), langkah_id: langkah.id, tahap, tingkat: tingkatDiminta, pesan: teks, jawaban: jawabanBaru, riwayat }),
+          })
+        } catch {
+          r = null // server tidak tersambung
+        }
+        if (!r || r.status === 404 || r.status >= 500) {
+          setMode('lokal') // pindah ke petunjuk bawaan tanpa server
+          data = jawabLokal(isi)
+        } else {
+          data = await r.json().catch(() => ({}))
+          if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Asisten sedang tidak bisa dipakai.')
+        }
+      }
       if (jawabanBaru) setDiperiksa(jawabanBaru)
       setPesan((p) => [...p, { dari: 'asisten', teks: data.balasan, tahap: data.tahap_nama, status: data.status }])
       setTahap(data.tahap_berikut)
       setTingkat(data.tingkat)
     } catch (e) {
-      setGalat(e.message === 'Failed to fetch' || !e.message ? 'Asisten belum tersambung. Pastikan server berjalan (start.bat).' : e.message)
+      setGalat(e.message || 'Asisten sedang tidak bisa dipakai.')
     } finally {
       setSibuk(false)
     }
@@ -94,10 +114,8 @@ export default function Asisten({ langkah, jawaban }) {
         ))}
       </ol>
 
-      {API_URL === null ? (
-        <p className="hint">Asisten Belajar membutuhkan server. Versi online akan aktif pada tahap berikutnya. Di laptop, jalankan <b>start.bat</b>.</p>
-      ) : (
-        <>
+      {mode === 'lokal' && <p className="hint asisten__mode">Mode petunjuk bawaan (tanpa AI). Benar/salah tetap diperiksa mesin.</p>}
+      <>
           <div className="asisten__pesan" aria-live="polite">
             {pesan.length === 0 && <p className="hint">Pilih pertanyaan di bawah, atau tulis sendiri apa yang membuatmu bingung.</p>}
             {pesan.map((m, i) => (
@@ -128,8 +146,7 @@ export default function Asisten({ langkah, jawaban }) {
             </button>
             <small>Petunjuk tingkat {tingkat} dari 3. Jawabanmu di kotak atas ikut diperiksa mesin jika kamu mengubahnya.</small>
           </div>
-        </>
-      )}
+      </>
     </section>
   )
 }

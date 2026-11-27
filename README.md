@@ -40,6 +40,27 @@ Tekan `Ctrl + C` untuk berhenti.
 | `npm run icons` | Membuat ulang ikon aplikasi |
 | `npm run cek-ai` | Mengecek kunci Gemini di `apps/api/.env` |
 
+## 🌐 Versi statis (GitHub Pages, tanpa server)
+Link: https://dwirevarahmadiniyah.github.io/aplikasi-web-/ — diperbarui otomatis setiap `git push` ke `main`.
+
+- **Semua fitur berjalan tanpa server**: materi, contoh, latihan, kuis, Literasi Matematika, dan **Asisten Belajar mode petunjuk bawaan** (6 tahap RMT, petunjuk 3 tingkat, contoh soal serupa, penunjuk bagian jawaban yang salah). Gemini hanya aktif jika server Python berjalan.
+- **Benar/salah diperiksa mesin JavaScript yang identik dengan mesin Python**:
+
+| Mesin JavaScript (`src/utils/`) | Mesin Python (`apps/api/`) | Diuji dengan |
+|---|---|---|
+| `algebra.js` | `engine/aljabar.py` | `tests/fixtures/mesin-kasus.json` |
+| `literasi.js` | `engine/literasi.py` | `mesin-kasus.json` (langkah, penyaring kebocoran) |
+| `grading.js` | `engine/penilaian.py` | `uraian-kasus.json` (semua soal latihan & kuis) |
+| `clt.js` | `engine/clt.py` | aturan CLT pada konten |
+| `asisten.js` | `asisten.py` (tanpa AI) | `asisten-kasus.json` (skenario percakapan) |
+
+- **Data di perangkat** (localStorage browser, tidak dikirim ke mana pun):
+  - `dms-siswa-v1`: nama panggilan dan kelas
+  - `dms-progress-v2`: materi selesai, nilai latihan, riwayat kuis, skor Literasi
+  - `dms-anon-id`: kode acak perangkat (hanya untuk kuota Asisten saat memakai server)
+- Catatan jujur: pada versi statis, kunci jawaban ikut terunduh di dalam kode aplikasi karena tidak ada server. Aplikasi tidak pernah **menampilkannya** sebelum siswa menjawab. Kunci yang benar-benar tersembunyi membutuhkan server (Tahap 6).
+- Jika soal diubah: jalankan `npm run kasus-uraian` (dan `npm run kasus-asisten` jika teks asisten berubah), lalu `npm run check`.
+
 ## 📱 Mencoba di HP
 - **Satu Wi-Fi dengan laptop:** jalankan `npm run dev`, lalu buka alamat **Network:** yang muncul di terminal.
 - **Pasang sebagai aplikasi (PWA):** butuh HTTPS. Jalankan `npm run build`, unggah folder `dist` ke https://app.netlify.com/drop, lalu buka linknya di HP.

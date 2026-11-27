@@ -43,21 +43,9 @@ PENYEDIA = {
     },
 }
 
-STATUS_MESIN = {
-    "benar": "Mesin sudah memeriksa: jawabanmu di kotak sudah benar. Hebat!",
-    "salah": "Mesin sudah memeriksa: jawabanmu di kotak belum tepat. Tidak apa-apa, kita perbaiki bersama.",
-    "setara": "Mesin sudah memeriksa: hasilmu sudah setara, tapi masih bisa dijabarkan lagi.",
-    "format": "Mesin belum bisa membaca tulisanmu. Coba tulis seperti contoh penulisan di kotak jawaban.",
-    "manual": "Jawaban penjelasanmu nanti diperiksa guru.",
-}
-
-# Dipakai jika semua bahan petunjuk sudah pernah disampaikan (agar tidak mengulang)
-PENUTUP = [
-    "Kamu sudah berusaha, bagus! Tulis apa pun yang kamu pikirkan di kotak jawaban, lalu tekan Periksa. Mesin akan memberi tahu apakah sudah tepat.",
-    "Coba lihat lagi contoh soal serupa tadi, lalu tiru caranya satu baris demi satu baris untuk soalmu.",
-    "Setelah kamu menekan Periksa, pembahasan langkah ini akan muncul. Kamu bisa mempelajarinya pelan-pelan.",
-    "Boleh juga istirahat sebentar, lalu baca soalnya sekali lagi dengan tenang. Kamu pasti bisa!",
-]
+# Kalimat status mesin dan penutup dibaca dari content/rmt.json (dipakai juga oleh mesin JavaScript)
+STATUS_MESIN = RMT["statusMesin"]
+PENUTUP = RMT["penutup"]
 KATA_CONTOH = re.compile(r"contoh", re.I)
 
 
@@ -132,7 +120,7 @@ def diagnosis(langkah: dict, jawaban: str) -> str:
     tepat = [m for m in dk if ds.get(m, 0) == dk[m]]
     dicek = [m for m in dk if ds.get(m, 0) != dk[m]]
     lebih = [m for m in ds if m not in dk and ds[m] != 0]
-    urut = lambda xs: sorted(xs, key=lambda m: (m == 1, str(m)))
+    urut = lambda xs: sorted(xs, key=lambda m: (m == 1, _nama_suku(m)))
     bagian = []
     if tepat and (dicek or lebih):
         bagian.append("Bagian yang sudah tepat: " + ", ".join(_nama_suku(m) for m in urut(tepat)) + ".")

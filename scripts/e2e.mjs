@@ -345,11 +345,27 @@ try {
     expect(await page.getByText('Skor 0/3').isVisible(), 'skor 0')
   })
 
-  await test('Asisten Belajar: 6 tahap RMT tampil; tanpa server tidak error', async () => {
-    await go(page, 'literasi-ml1')
+  await test('Asisten Belajar tanpa server (versi statis): membimbing, tidak mengulang, menunjuk bagian salah', async () => {
+    await go(page, 'literasi') // pindah halaman dulu agar Soal 3 dimuat ulang dalam keadaan bersih
+    await go(page, 'literasi-ml3')
     await page.getByRole('button', { name: 'Tanya Asisten Belajar' }).click()
     expect((await page.locator('.asisten__tahap li').count()) === 6, '6 tahap RMT')
-    expect(await page.getByText('Asisten Belajar membutuhkan server').isVisible(), 'pesan butuh server')
+    expect(await page.getByText('Mode petunjuk bawaan').isVisible(), 'mode tanpa AI')
+    const bubble = page.locator('.asisten__bubble--asisten')
+    for (const q of ['Aku bingung mulai dari mana', 'Apa arti istilah di soal ini?', 'Beri contoh soal lain']) {
+      const n = await bubble.count()
+      await page.getByRole('button', { name: q }).click()
+      await page.waitForFunction((x) => document.querySelectorAll('.asisten__bubble--asisten').length > x, n)
+    }
+    const teks = await bubble.allInnerTexts()
+    expect(new Set(teks).size === teks.length, 'tidak ada balasan yang sama')
+    expect(teks[2].includes('Contoh lain'), 'contoh soal serupa diberikan')
+    await page.getByLabel(/Jabarkan 3\(2y \+ 1\)/).fill('6y + 1')
+    await page.getByRole('button', { name: 'Cek jawabanku di kotak' }).click()
+    await page.waitForFunction(() => document.querySelectorAll('.asisten__bubble--asisten').length > 3)
+    const akhir = (await bubble.allInnerTexts()).at(-1)
+    expect(akhir.includes('Bagian yang perlu dicek: angka tanpa huruf'), 'menunjuk bagian yang salah')
+    expect(!akhir.includes('6y + 3'), 'tidak membocorkan jawaban')
   })
 
   await test('Latihan: setiap soal punya tombol Minta Petunjuk', async () => {

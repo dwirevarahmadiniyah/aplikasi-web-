@@ -12,12 +12,15 @@ import { gradePG, gradeUraian, summarize } from '../src/utils/grading.js'
 import { shuffle, shuffleOptions, buildQuiz } from '../src/utils/quiz.js'
 import { periksaLangkah, rekapSoal, memuatJawaban } from '../src/utils/literasi.js'
 import { cekSoalLiterasi, auditKonten } from '../src/utils/clt.js'
+import { jawabLokal } from '../src/utils/asisten.js'
+import { buatKasus } from './kasus-uraian.mjs'
 import fs from 'node:fs'
 
 const bacaJSON = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf8'))
 const temuan = bacaJSON('../content/temuan.json')
 const m9 = bacaJSON('../content/m9-literasi.json')
 const kasus = bacaJSON('../tests/fixtures/mesin-kasus.json')
+const kasusAsisten = bacaJSON('../tests/fixtures/asisten-kasus.json')
 
 let passed = 0
 let failed = 0
@@ -297,6 +300,28 @@ test('substitusi nilai', () => kasus.nilai.forEach(([a, v, e]) => assert.equal(p
 test('penyaring kebocoran jawaban', () => {
   const soalById = Object.fromEntries(m9.soal.map((x) => [x.id, x]))
   kasus.bocor.forEach(([id, t, e]) => assert.equal(memuatJawaban(t, soalById[id]), e, `${id} "${t}"`))
+})
+test('asisten tanpa server: balasan sama persis dengan Python (tests/fixtures/asisten-kasus.json)', () => {
+  for (const sk of kasusAsisten.skenario) {
+    let riwayat = [], tahap = 1, tingkat = 1
+    for (const g of sk.giliran) {
+      const j = jawabLokal({ langkah: langkahById[sk.langkah_id], tahap, tingkat, pesan: g.pesan, jawaban: g.jawaban, riwayat })
+      for (const k of Object.keys(g.harapan)) assert.deepEqual(j[k], g.harapan[k], `${sk.langkah_id} "${g.pesan || g.jawaban}" ${k}`)
+      if (g.pesan) riwayat.push({ peran: 'siswa', teks: g.pesan })
+      riwayat.push({ peran: 'asisten', teks: j.balasan })
+      tahap = j.tahap_berikut
+      tingkat = j.tingkat
+    }
+  }
+})
+test('asisten tanpa server: tidak pernah membocorkan jawaban', () => {
+  const soalDariLangkah = Object.fromEntries(m9.soal.flatMap((x) => x.langkah.map((l) => [l.id, x])))
+  for (const sk of kasusAsisten.skenario)
+    for (const g of sk.giliran) assert.ok(!memuatJawaban(g.harapan.balasan, soalDariLangkah[sk.langkah_id]), `${sk.langkah_id}: ${g.harapan.balasan}`)
+})
+test('kasus penilaian latihan/kuis untuk mesin Python sudah diperbarui (npm run kasus-uraian)', () => {
+  const tersimpan = bacaJSON('../tests/fixtures/uraian-kasus.json')
+  assert.deepEqual(buatKasus(), tersimpan, 'Soal berubah: jalankan "npm run kasus-uraian" lalu "npm run test:api"')
 })
 test('pemeriksaan langkah M9', () =>
   kasus.langkah.forEach(([id, j, st, sk]) => {
