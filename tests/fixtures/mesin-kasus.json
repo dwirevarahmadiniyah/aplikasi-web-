@@ -1,0 +1,59 @@
+{
+  "keterangan": "Kasus uji bersama. Mesin JavaScript (src/utils) dan Python (apps/api/engine) harus memberi hasil yang SAMA untuk setiap kasus.",
+  "setara": [
+    ["2(x + 3)", "2x + 6", true],
+    ["2x + 6", "6 + 2x", true],
+    ["3(2y + 1) − 2(y − 4)", "4y + 11", true],
+    ["3(2y + 1) - 2(y - 4)", "4y - 5", false],
+    ["4(x + 2)", "4x + 8", true],
+    ["K = 4(x + 2)", "4x + 8", true],
+    ["(x + 1)²", "x^2 + 2x + 1", true],
+    ["(x + 1)^2", "x^2 + 1", false],
+    ["8x² : 2x", "4x", true],
+    ["2x · 3y", "6xy", true],
+    ["2x × 3x", "6x²", true],
+    ["−2(y − 4)", "-2y + 8", true],
+    ["−2(y − 4)", "-2y - 8", false],
+    ["2x", "2x²", false],
+    ["0,5x + 0,5x", "x", true],
+    ["Rp41.000", "41000", true],
+    ["28 cm", "28", true],
+    ["a + b", "b + a", true],
+    ["3a - 3a", "0", true]
+  ],
+  "sederhana": [
+    ["2x + 6", true],
+    ["6 + 2x", true],
+    ["2(x + 3)", false],
+    ["2x + 3x", false],
+    ["4y + 11", true],
+    ["x*2", false],
+    ["xx", false],
+    ["3x^2 - 2x", true],
+    ["0", true]
+  ],
+  "gagal": ["", "dua x tambah enam?", "2x +", "(x + 1", "x ^ y", "1.2.3", "2x $ 3", "__import__('os')", "x; eval(1)", "x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+1"],
+  "nilai": [
+    ["4(x + 2)", { "x": 5 }, 28],
+    ["4x + 1000", { "x": 5000 }, 21000],
+    ["3x + 5", { "x": 2000 }, 6005],
+    ["2a + 3b", { "a": 4, "b": -1 }, 5]
+  ],
+  "langkah": [
+    ["ml4-1", "4(x + 2)", "benar", 2],
+    ["ml4-1", "K = 4x + 8", "benar", 2],
+    ["ml4-1", "8 + 4x", "benar", 2],
+    ["ml4-1", "4x + 2", "salah", 0],
+    ["ml4-1", "K = 4s", "salah", 0],
+    ["ml4-1", "rumusnya 4 kali sisi", "salah", 0],
+    ["ml4-1", "4 kali sisi?", "format", 0],
+    ["ml4-1", "  ", "kosong", 0],
+    ["ml4-2", "28", "benar", 3],
+    ["ml4-2", "28 cm", "benar", 3],
+    ["ml4-2", "K = 4 × 7 = 28", "benar", 3],
+    ["ml4-2", "7", "salah", 0],
+    ["ml4-2", "4x + 8", "salah", 0],
+    ["ml4-3", "Sisinya 7 cm, masuk akal karena lebih dari 0.", "manual", null],
+    ["ml4-4", "", "kosong", 0]
+  ]
+}

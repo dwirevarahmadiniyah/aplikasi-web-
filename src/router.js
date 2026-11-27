@@ -5,7 +5,7 @@
 // saat offline (PWA), dan saat dibuka sebagai halaman pratinjau.
 import { useEffect, useState } from 'react'
 
-const SECTIONS = ['materi', 'contoh', 'latihan', 'kuis', 'hasil', 'profil', 'login']
+const SECTIONS = ['materi', 'contoh', 'latihan', 'kuis', 'hasil', 'profil', 'login', 'literasi']
 
 /** '/materi/bab1-1' -> 'materi-bab1-1',  '/' -> 'beranda' */
 export function toHash(path) {

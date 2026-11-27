@@ -1,6 +1,6 @@
 # 🌸 DREAMIES MATH SQUAD — 7 Chibi Friends Edition
 
-Website pembelajaran **Bentuk Aljabar** untuk siswa SMP. Dibuat dengan React + Vite, bisa dipasang di HP sebagai aplikasi web (PWA), dan bisa dipakai **offline** setelah pernah dibuka.
+Website pembelajaran **Bentuk Aljabar** untuk siswa SMP kelas VII–VIII, dirancang dari hasil uji coba Mathematical Literacy dan analisis beban kognitif (CLT, model ADDIE). Dibuat dengan React + Vite, bisa dipasang di HP sebagai aplikasi web (PWA), dan bisa dipakai **offline** setelah pernah dibuka.
 
 ## ✨ Fitur
 - **8 bab materi**: setiap bab berisi tujuan, penjelasan, rumus, contoh soal langkah demi langkah, kesalahan umum, dan kesimpulan.
@@ -11,9 +11,13 @@ Website pembelajaran **Bentuk Aljabar** untuk siswa SMP. Dibuat dengan React + V
 - **Masuk dengan Nama dan Kelas**: tanpa kata sandi dan tanpa server. Data disimpan di perangkat dan bisa diubah atau dihapus (Keluar) dari halaman Profil.
 - **Hasil belajar dan progres**: materi selesai, nilai latihan, dan riwayat kuis, tersimpan di localStorage.
 - **Refresh me-reset** kuis atau latihan yang sedang berjalan, tanpa menghapus data siswa maupun nilai yang sudah tersimpan.
+- **Literasi Matematika (M9)**: soal Mathematical Literacy dikerjakan langkah demi langkah, dengan petunjuk dan skor sesuai pedoman penskoran.
 - 7 karakter chibi orisinal: Eong, Jjun, Jjed, Jjopo, Kkyuping, Lemyo, dan Bamjji.
 
 ## ▶️ Cara Menjalankan (Windows + VS Code)
+Cara paling mudah: klik dua kali **`start.bat`** di folder proyek.
+
+Atau lewat terminal:
 Buka terminal di VS Code (**Terminal → New Terminal**):
 
 ```bash
@@ -25,7 +29,9 @@ Tekan `Ctrl + C` untuk berhenti.
 
 | Perintah | Fungsi |
 |---|---|
-| `npm test` | Memeriksa konten, **kebenaran matematis semua kunci jawaban**, penilaian, dan penyimpanan |
+| `npm test` | Memeriksa konten, **kebenaran matematis semua kunci jawaban**, aturan CLT, kode temuan, penilaian, dan penyimpanan |
+| `npm run test:api` | Tes pytest untuk backend dan mesin penilai Python |
+| `npm run audit-clt` | Laporan aturan CLT untuk bab 1–8 |
 | `npm run build` | Membuat versi siap online di folder `dist/` |
 | `npm run e2e` | Uji otomatis di browser Edge/Chrome (jalankan `npm run build` dulu) |
 | `npm run check` | Menjalankan ketiganya sekaligus |
@@ -42,6 +48,9 @@ Ini adalah aplikasi web (PWA), **bukan** APK atau aplikasi iOS dari toko aplikas
 
 ## 🗂️ Struktur Proyek
 ```
+content/         temuan.json (kode temuan), m9-literasi.json (modul Literasi Matematika)
+apps/api/        backend Python FastAPI + mesin penilai Python (SymPy) + tes pytest
+tests/fixtures/  kasus uji bersama mesin JavaScript & Python
 src/
   data/          materi.js (8 bab), contohSoal.js, latihan.js, kuis.js, buddies.js, profil.js
   pages/         Home, Materi, Contoh, Latihan, Kuis, Hasil, Profil, Login

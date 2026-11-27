@@ -1,14 +1,15 @@
 import { createContext, useCallback, useContext, useState } from 'react'
 
 // =====================================================================
-// LOGIN SEDERHANA: siswa mengisi Nama dan Kelas.
+// LOGIN SEDERHANA: siswa mengisi NAMA PANGGILAN dan Kelas.
+// Privasi anak: aplikasi tidak menyimpan nama lengkap, e-mail, nomor HP, atau tanggal lahir.
 // Data disimpan di localStorage perangkat ini (tanpa server, tanpa password),
 // sehingga tetap ada setelah refresh dan hilang saat siswa menekan "Keluar".
 // =====================================================================
 const KEY = 'dms-siswa-v1'
 const AuthContext = createContext(null)
 
-export const BATAS = { nama: 40, kelas: 20 }
+export const BATAS = { nama: 20, kelas: 20 }
 
 const rapikan = (s) => String(s ?? '').replace(/\s+/g, ' ').trim()
 
@@ -16,10 +17,10 @@ const rapikan = (s) => String(s ?? '').replace(/\s+/g, ' ').trim()
 export function validasiSiswa({ nama, kelas }) {
   const n = rapikan(nama)
   const k = rapikan(kelas)
-  if (!n) return 'Nama belum diisi.'
-  if (n.length < 2) return 'Nama terlalu pendek.'
-  if (n.length > BATAS.nama) return `Nama maksimal ${BATAS.nama} huruf.`
-  if (!/\p{L}/u.test(n)) return 'Nama harus berisi huruf.'
+  if (!n) return 'Nama panggilan belum diisi.'
+  if (n.length < 2) return 'Nama panggilan terlalu pendek.'
+  if (n.length > BATAS.nama) return `Nama panggilan maksimal ${BATAS.nama} huruf.`
+  if (!/\p{L}/u.test(n)) return 'Nama panggilan harus berisi huruf.'
   if (!k) return 'Kelas belum diisi.'
   if (k.length > BATAS.kelas) return `Kelas maksimal ${BATAS.kelas} karakter.`
   return ''

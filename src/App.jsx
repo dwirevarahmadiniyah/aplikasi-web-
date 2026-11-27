@@ -12,6 +12,7 @@ import Kuis from './pages/Kuis.jsx'
 import Hasil from './pages/Hasil.jsx'
 import Profil from './pages/Profil.jsx'
 import Login from './pages/Login.jsx'
+import { LiterasiList, LiterasiDetail } from './pages/Literasi.jsx'
 import { PageHeader } from './components/ui.jsx'
 
 function Page({ parts }) {
@@ -31,6 +32,8 @@ function Page({ parts }) {
       return <Hasil />
     case 'profil':
       return <Profil />
+    case 'literasi':
+      return id ? <LiterasiDetail key={id} id={id} /> : <LiterasiList />
     case 'login':
       return <Login />
     default:

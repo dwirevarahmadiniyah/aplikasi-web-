@@ -1,0 +1,87 @@
+{
+  "id": "m9",
+  "judul": "Literasi Matematika",
+  "deskripsi": "Soal Mathematical Literacy dikerjakan langkah demi langkah.",
+  "kelas": "VII–VIII SMP",
+  "kode": ["IL01", "IL02", "EL01", "K01", "K02", "GL01"],
+  "skorMaksPerSoal": 10,
+  "catatan": "Tahap 1: baru Soal 4 sebagai contoh. Soal 1–3 ditulis pada Tahap 2.",
+  "soal": [
+    {
+      "id": "ml4",
+      "nomor": 4,
+      "proses": "Interpreting, Applying, and Evaluating Mathematical Outcomes",
+      "prosesId": "Menafsirkan, menerapkan, dan mengevaluasi hasil",
+      "level": "C5 (mengevaluasi)",
+      "sumber": "Latihan Bab 8 Uraian Soal 3",
+      "kode": ["K02", "GL01"],
+      "stimulus": "Sebuah persegi memiliki panjang sisi (x + 2) cm. Jika x = 5, berapa cm kelilingnya?",
+      "langkah": [
+        {
+          "id": "ml4-1",
+          "judul": "Menyusun model",
+          "perintah": "Sebelum memasukkan x = 5, tulis dulu rumus keliling persegi dalam x.",
+          "tipe": "ekspresi",
+          "kunci": "4(x + 2)",
+          "contohFormat": "3(x + 1)",
+          "maks": 2,
+          "hint": "Keliling persegi = 4 × sisi. Sisinya adalah (x + 2).",
+          "explain": "K = 4s = 4(x + 2) = 4x + 8. Rumus umum ditulis dulu agar langkahmu jelas.",
+          "rubrik": [
+            { "skor": 2, "teks": "Rumus K = 4(x + 2) atau 4x + 8 ditulis tepat" },
+            { "skor": 1, "teks": "Hanya menulis K = 4s tanpa bentuk aljabar" },
+            { "skor": 0, "teks": "Salah atau tidak ada" }
+          ]
+        },
+        {
+          "id": "ml4-2",
+          "judul": "Substitusi x = 5",
+          "perintah": "Masukkan x = 5 ke rumusmu. Berapa kelilingnya?",
+          "tipe": "angka",
+          "kunci": "28 cm",
+          "nilai": 28,
+          "cek": { "ekspr": "4(x + 2)", "nilai": { "x": 5 } },
+          "contohFormat": "15",
+          "maks": 3,
+          "hint": "Hitung sisinya dulu: x + 2 dengan x = 5. Lalu kalikan 4.",
+          "explain": "Sisi = 5 + 2 = 7 cm. Keliling = 4 × 7 = 28 cm. Atau: 4(5) + 8 = 28.",
+          "rubrik": [
+            { "skor": 3, "teks": "Substitusi dan perhitungan runtut menghasilkan 28" },
+            { "skor": 2, "teks": "Hasil 28 benar tanpa langkah perhitungan jelas" },
+            { "skor": 1, "teks": "Substitusi benar tetapi salah hitung akhir" },
+            { "skor": 0, "teks": "Salah atau tidak ada" }
+          ]
+        },
+        {
+          "id": "ml4-3",
+          "judul": "Menafsirkan dan memeriksa kewajaran",
+          "perintah": "Berapa panjang sisinya? Apakah ukuran sisi dan keliling itu masuk akal? Jelaskan.",
+          "tipe": "manual",
+          "maks": 3,
+          "hint": "Panjang sisi harus lebih dari 0. Keliling harus sama dengan 4 kali sisi.",
+          "explain": "Sisi = 7 cm (lebih dari 0, jadi wajar). Keliling = 28 cm, yaitu 4 kali sisinya. Jadi hasilnya masuk akal.",
+          "rubrik": [
+            { "skor": 3, "teks": "Menafsirkan sisi 7 cm dan keliling 28 cm serta memeriksa kewajaran" },
+            { "skor": 2, "teks": "Menafsirkan hasil dengan satuan cm tanpa memeriksa kewajaran" },
+            { "skor": 1, "teks": "Hanya menyebut angka tanpa makna" },
+            { "skor": 0, "teks": "Tidak ada atau salah" }
+          ]
+        },
+        {
+          "id": "ml4-4",
+          "judul": "Kesimpulan",
+          "perintah": "Tulis satu kalimat kesimpulan lengkap dengan satuannya.",
+          "tipe": "manual",
+          "maks": 2,
+          "hint": "Mulai dengan \"Jadi, keliling persegi tersebut adalah ...\" dan jangan lupa satuan cm.",
+          "explain": "Jadi, keliling persegi tersebut adalah 28 cm.",
+          "rubrik": [
+            { "skor": 2, "teks": "Kesimpulan tepat lengkap dengan satuan cm" },
+            { "skor": 1, "teks": "Jawaban benar tanpa satuan atau tanpa kalimat kesimpulan" },
+            { "skor": 0, "teks": "Salah" }
+          ]
+        }
+      ]
+    }
+  ]
+}

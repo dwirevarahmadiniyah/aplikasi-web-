@@ -10,6 +10,7 @@
 const SUPERSCRIPT = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' }
 const UNITS = /(cm|meter|tahun|rupiah|kg|gram|butir|buah|pensil|kelereng|orang)$/
 const EPS = 1e-9
+export const MAKS_PANJANG = 300 // sama dengan mesin Python
 
 /** Merapikan tulisan jawaban siswa agar bisa dibaca mesin */
 export function normalize(input) {
@@ -148,6 +149,7 @@ function tokenize(s) {
 export function parse(input) {
   const s = normalize(input)
   if (!s) throw new Error('Jawaban kosong')
+  if (s.length > MAKS_PANJANG) throw new Error('Jawaban terlalu panjang')
   const tokens = tokenize(s)
   let pos = 0
   const peek = () => tokens[pos]

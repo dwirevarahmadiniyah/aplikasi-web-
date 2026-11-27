@@ -282,8 +282,8 @@ try {
   await test('Login nama & kelas: validasi, masuk, tetap ada setelah refresh, ubah, keluar', async () => {
     await go(page, 'login')
     await page.getByRole('button', { name: 'Masuk', exact: true }).click()
-    expect(await page.getByText('Nama belum diisi.').isVisible(), 'validasi nama')
-    await page.getByLabel('Nama lengkap').fill('  Siti   Aisyah ')
+    expect(await page.getByText('Nama panggilan belum diisi.').isVisible(), 'validasi nama')
+    await page.getByLabel('Nama panggilan').fill('  Siti  ')
     await page.getByRole('button', { name: 'Masuk', exact: true }).click()
     expect(await page.getByText('Kelas belum diisi.').isVisible(), 'validasi kelas')
     await page.getByLabel('Kelas').fill('7A')
@@ -293,7 +293,7 @@ try {
     await page.reload()
     await go(page, 'hasil')
     let t = await page.locator('main').innerText()
-    expect(t.includes('Siti Aisyah') && t.includes('Kelas 7A'), 'nama & kelas di Hasil setelah refresh')
+    expect(t.includes('Siti') && t.includes('Kelas 7A'), 'nama & kelas di Hasil setelah refresh')
     await go(page, 'profil')
     await page.getByRole('link', { name: 'Ubah' }).click()
     await page.getByLabel('Kelas').fill('8B')
@@ -304,6 +304,36 @@ try {
     await page.getByRole('button', { name: 'Keluar' }).click()
     t = await page.locator('main').innerText()
     expect(t.includes('Tamu'), 'kembali menjadi tamu')
+  })
+
+  await test('Literasi M9: langkah demi langkah, petunjuk, kunci tidak bocor, skor otomatis', async () => {
+    await go(page, 'literasi')
+    await page.locator('.literasi-item').first().click()
+    await page.waitForSelector('.literasi-step')
+    await page.getByRole('button', { name: 'Minta Petunjuk' }).click()
+    expect(await page.locator('.literasi-hint').isVisible(), 'petunjuk muncul')
+    await page.getByLabel(/rumus keliling persegi/).fill('4x + 8')
+    await page.getByRole('button', { name: 'Periksa' }).click()
+    expect(await page.locator('.literasi-feedback .status--benar').isVisible(), 'langkah 1 benar')
+    await page.getByRole('button', { name: 'Langkah berikutnya' }).click()
+    const sebelum = await page.locator('main').innerText()
+    expect(!sebelum.includes('28'), 'kunci 28 belum tampil sebelum menjawab')
+    await page.getByLabel(/Berapa kelilingnya/).fill('7')
+    await page.getByRole('button', { name: 'Periksa' }).click()
+    expect(await page.locator('.literasi-feedback .status--salah').isVisible(), 'langkah 2 salah')
+    await page.getByRole('button', { name: 'Langkah berikutnya' }).click()
+    await page.getByRole('button', { name: 'Periksa' }).click()
+    expect(await page.getByText('Tulis jawabanmu dulu').isVisible(), 'jawaban kosong ditolak')
+    await page.locator('textarea').fill('Sisinya 7 cm, masuk akal karena lebih dari 0.')
+    await page.getByRole('button', { name: 'Periksa' }).click()
+    expect(await page.locator('.literasi-feedback .status--manual').isVisible(), 'langkah 3 diperiksa guru')
+    await page.getByRole('button', { name: 'Langkah berikutnya' }).click()
+    await page.locator('textarea').fill('Jadi, keliling persegi tersebut adalah 28 cm.')
+    await page.getByRole('button', { name: 'Periksa' }).click()
+    await page.getByRole('button', { name: 'Lihat rekap' }).click()
+    const t = await page.locator('main').innerText()
+    expect(t.includes('2/5') && t.includes('Diperiksa guru'), 'rekap: skor otomatis 2/5 dan 5 poin guru')
+    expect((await progress(page)).literasi.ml4.otomatis === 2, 'tersimpan di progres')
   })
 
   await test('Reset progres memakai konfirmasi di halaman', async () => {
@@ -322,7 +352,7 @@ try {
     const mp = await ctx.newPage()
     watch(mp)
     await test(`${vp.name}: tidak ada halaman yang melebar ke samping`, async () => {
-      const routes = ['beranda', 'materi', 'materi-bab5', 'contoh-bab8', 'latihan', 'latihan-bab8', 'kuis', 'hasil', 'profil', 'login']
+      const routes = ['beranda', 'materi', 'materi-bab5', 'contoh-bab8', 'latihan', 'latihan-bab8', 'kuis', 'hasil', 'profil', 'login', 'literasi', 'literasi-ml4']
       for (const r of routes) {
         await go(mp, r)
         const over = await mp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)

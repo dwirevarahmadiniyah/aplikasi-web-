@@ -4,6 +4,7 @@
 // kesalahan yang sering terjadi (opsional), dan kesimpulan.
 // Tanda minus memakai "−" agar rapi saat ditampilkan.
 // Field `cek` pada contoh dipakai tes otomatis untuk memastikan jawaban benar.
+// Field `kode` = kode temuan uji coba (CLT) yang dijawab bab tersebut.
 // =====================================================================
 
 export const materi = [
@@ -15,6 +16,7 @@ export const materi = [
     deskripsi: 'Kenalan dengan variabel, koefisien, konstanta, dan suku.',
     warna: 'pink',
     buddy: 0,
+    kode: ['K01'], // kode temuan uji coba yang dijawab (lihat content/temuan.json)
     tujuan: [
       'Menjelaskan pengertian bentuk aljabar.',
       'Menyebutkan variabel, koefisien, konstanta, dan suku pada suatu bentuk aljabar.',
@@ -117,6 +119,7 @@ export const materi = [
     deskripsi: 'Suku satu, suku dua, suku tiga, suku sejenis dan tidak sejenis.',
     warna: 'blue',
     buddy: 1,
+    kode: ['IL01'], // kode temuan uji coba yang dijawab (lihat content/temuan.json)
     tujuan: [
       'Membedakan suku tunggal, suku dua (binomial), dan suku tiga (trinomial).',
       'Membedakan suku sejenis dan suku tidak sejenis.',
@@ -214,6 +217,7 @@ export const materi = [
     deskripsi: 'Menjumlahkan suku-suku sejenis dengan benar.',
     warna: 'mint',
     buddy: 2,
+    kode: ['IL01'], // kode temuan uji coba yang dijawab (lihat content/temuan.json)
     tujuan: [
       'Menjelaskan aturan penjumlahan bentuk aljabar.',
       'Mengelompokkan suku sejenis sebelum menjumlahkan.',
@@ -293,6 +297,7 @@ export const materi = [
     deskripsi: 'Mengurangkan suku sejenis dan memahami tanda.',
     warna: 'lavender',
     buddy: 3,
+    kode: ['IL02'], // kode temuan uji coba yang dijawab (lihat content/temuan.json)
     tujuan: [
       'Menjelaskan aturan pengurangan bentuk aljabar.',
       'Memahami perubahan tanda ketika ada minus di depan kurung.',
@@ -379,6 +384,7 @@ export const materi = [
     deskripsi: 'Mengalikan koefisien, variabel, dan memakai sifat distributif.',
     warna: 'pink',
     buddy: 4,
+    kode: ['IL02'], // kode temuan uji coba yang dijawab (lihat content/temuan.json)
     tujuan: [
       'Mengalikan koefisien dengan koefisien dan variabel dengan variabel.',
       'Menggunakan sifat distributif untuk menjabarkan bentuk berkurung.',
@@ -474,6 +480,7 @@ export const materi = [
     deskripsi: 'Membagi koefisien dan variabel berpangkat sederhana.',
     warna: 'blue',
     buddy: 5,
+    kode: [], // kode temuan uji coba yang dijawab (lihat content/temuan.json)
     tujuan: [
       'Menjelaskan aturan pembagian bentuk aljabar.',
       'Membagi koefisien dengan koefisien.',
@@ -567,6 +574,7 @@ export const materi = [
     deskripsi: 'Mengelompokkan suku sejenis dan operasi campuran.',
     warna: 'mint',
     buddy: 6,
+    kode: ['IL02', 'GL01'], // kode temuan uji coba yang dijawab (lihat content/temuan.json)
     tujuan: [
       'Mengelompokkan suku sejenis dalam bentuk aljabar yang panjang.',
       'Menyederhanakan bentuk aljabar sampai tidak ada suku sejenis lagi.',
@@ -655,6 +663,7 @@ export const materi = [
     deskripsi: 'Soal cerita: jual beli, umur, panjang, dan luas.',
     warna: 'lavender',
     buddy: 0,
+    kode: ['K01', 'K02', 'EL01', 'GL01'], // kode temuan uji coba yang dijawab (lihat content/temuan.json)
     tujuan: [
       'Mengubah soal cerita menjadi bentuk aljabar.',
       'Menyelesaikan masalah jual beli, umur, serta panjang dan luas dengan bentuk aljabar.',

@@ -1,0 +1,46 @@
+# CLAUDE.md — DREAMIES MATH SQUAD
+
+Aplikasi belajar (PWA) **Bentuk Aljabar** untuk siswa SMP kelas **VII–VIII**, dirancang dari hasil
+uji coba Mathematical Literacy dan analisis beban kognitif (Cognitive Load Theory) dengan model ADDIE.
+Pembuat: mahasiswa Pendidikan Matematika (tugas kuliah). Pengguna adalah pemula di terminal Windows:
+jelaskan dengan bahasa sederhana dan tulis perintah lengkap yang tinggal disalin.
+
+## Struktur
+- `src/` — frontend React + Vite (PWA). Data bab 1–8 di `src/data/`, mesin penilai JS di `src/utils/`.
+- `content/` — konten JSON: `temuan.json` (kode temuan), `m9-literasi.json` (modul Literasi Matematika).
+- `apps/api/` — backend Python FastAPI. Mesin penilai Python di `apps/api/engine/`, tes pytest di `apps/api/tests/`.
+- `tests/fixtures/mesin-kasus.json` — kasus uji BERSAMA untuk mesin JS dan Python.
+- `RENCANA_MODUL.md` — rencana modul yang disetujui · `RIWAYAT_BANTUAN.md` — log permintaan & jawaban.
+
+## Perintah
+| Perintah | Fungsi |
+|---|---|
+| `start.bat` (klik dua kali) | Menjalankan aplikasi di http://localhost:5173 |
+| `npm test` | Tes konten, kunci jawaban, aturan CLT, kode temuan, kasus bersama mesin JS |
+| `npm run test:api` | pytest backend + mesin Python (kasus bersama yang sama) |
+| `npm run audit-clt` | Laporan aturan CLT untuk bab 1–8 (daftar pekerjaan Tahap 2) |
+| `npm run check` | Semua tes + build + uji browser |
+| Backend | `cd apps\api` lalu `.venv\Scripts\python -m uvicorn main:app --reload --port 8000` |
+
+Pertama kali menyiapkan backend: `cd apps\api`, `py -3 -m venv .venv`, `.venv\Scripts\python -m pip install -r requirements.txt`.
+
+## ATURAN WAJIB
+1. Benar/salah SELALU diperiksa kode deterministik (JS `src/utils/` dan Python `apps/api/engine/` dengan SymPy), BUKAN oleh AI.
+2. Kunci jawaban tidak boleh terkirim ke peramban sebelum siswa menjawab. Kolom rahasia: `kunci`, `nilai`, `cek`, `explain`, `rubrik` (`KOLOM_RAHASIA` di `apps/api/main.py`). `contohFormat` tidak boleh sama dengan kunci (diuji).
+3. Masukan rumus lewat parser dengan daftar karakter yang diizinkan; dilarang `eval`/`sympify` langsung.
+4. Aturan CLT, divalidasi tes: maks 70 kata per layar, maks 6 langkah per contoh/soal, setiap soal punya `hint` dan `explain`, kunci harus diterima pemeriksa.
+5. Setiap modul mencantumkan kode temuan (`kode`) yang dijawabnya; semua kode di `content/temuan.json` harus tercakup.
+6. Privasi anak: tidak menyimpan e-mail, nomor HP, tanggal lahir, atau nama lengkap. Login = nama panggilan + kelas, disimpan di perangkat. Dokumen penelitian (berisi nama siswa) hanya di `data-penelitian/` (di-.gitignore).
+7. Bahasa Indonesia sederhana untuk siswa 13–14 tahun; angka format Indonesia (koma desimal, titik ribuan); status benar/salah selalu ikon + teks, bukan warna saja.
+8. Dua mesin (Python dan JavaScript) harus identik; setiap perubahan diterapkan di keduanya dan ditambahkan ke `tests/fixtures/mesin-kasus.json`.
+9. Jangan mengarang data penelitian. Soal manual (penjelasan) tidak diberi skor otomatis palsu; diperiksa guru dengan rubrik.
+
+## Asisten Belajar AI (Tahap 4, belum dibuat)
+Model RMT (Kinard & Kozulin): 6 tahap, satu langkah per giliran, petunjuk 3 tingkat, tidak pernah memberi jawaban akhir.
+Gemini lewat endpoint kompatibel OpenAI; kunci HANYA dari `apps/api/.env` (`GEMINI_API_KEY`), tidak pernah di frontend atau GitHub.
+Mesin memeriksa jawaban tiap langkah; AI hanya menyusun kalimat bimbingan. Balasan AI yang membocorkan jawaban dibuang. Kuota harian per siswa.
+
+## Cara kerja
+- Satu tahap per pesan; setiap tahap: kode + tes yang 100% lolos (`npm run check`).
+- Minta izin sebelum push ke GitHub, deploy, atau mengubah layanan online.
+- Catat setiap permintaan dan ringkasan jawaban di `RIWAYAT_BANTUAN.md`.

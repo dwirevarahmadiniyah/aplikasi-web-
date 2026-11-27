@@ -1,0 +1,11 @@
+{
+  "sumber": "Hasil Uji Coba dan Skoring Bentuk Aljabar, bagian C (Analisis hasil uji coba), 21 November 2026. Disetujui sebagai kode temuan pada 27 November 2026.",
+  "kode": [
+    { "kode": "IL01", "jenis": "Beban intrinsik", "temuan": "Siswa belum merinci unsur suku (koefisien, variabel, pangkat) dan belum menyatakan syarat formal suku sejenis.", "soal": 1 },
+    { "kode": "IL02", "jenis": "Beban intrinsik", "temuan": "Titik rawan tanda negatif saat membuka kurung, misalnya −2(y − 4) = −2y + 8.", "soal": 3 },
+    { "kode": "EL01", "jenis": "Beban ekstrinsik", "temuan": "Redaksi soal tanpa kalimat perintah eksplisit membuat siswa hanya menjawab \"benar\".", "soal": 2 },
+    { "kode": "K01", "jenis": "Kesulitan pemodelan", "temuan": "Siswa tidak mendefinisikan arti variabel x dan tidak menyusun model sendiri dari cerita.", "soal": 2 },
+    { "kode": "K02", "jenis": "Kesulitan pemodelan", "temuan": "Siswa langsung menghitung angka tanpa menulis model umum K = 4(x + 2) dan tanpa memeriksa kewajaran (s > 0).", "soal": 4 },
+    { "kode": "GL01", "jenis": "Beban germane (kebiasaan)", "temuan": "Siswa tidak menulis \"diketahui\", definisi variabel, dan kalimat kesimpulan dengan satuan.", "soal": 3 }
+  ]
+}

@@ -9,6 +9,7 @@ export const defaultProgress = () => ({
   latihan: {}, // { bab1: { nilai, benar, salah, kosong, manual, best, date } }
   quizHistory: [], // [{ id, date, nilai, benar, salah, kosong, manual, total, dinilai }] terbaru di depan
   lastQuizIds: [], // id soal pada sesi kuis terakhir (agar sesi berikutnya berbeda)
+  literasi: {}, // { ml4: { otomatis, maksOtomatis, maksManual, date } } modul M9
 })
 
 export function loadProgress() {

@@ -173,3 +173,25 @@ a.muted, .result-table td a.muted { font-weight: 600; color: var(--muted); }
 
 /* Parade chibi di beranda: 4 + 3 di layar HP (bukan 3 + 3 + 1) */
 .hero .chibi-parade svg { width: min(78px, 18.5vw); height: auto; }
+
+/* Modul M9 Literasi Matematika */
+.literasi-info ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.literasi-list { display: flex; flex-direction: column; gap: 12px; }
+.literasi-item { display: flex; align-items: center; gap: 14px; color: var(--ink); text-decoration: none; }
+.literasi-item > div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.literasi-item small { color: var(--muted); }
+.literasi-item > svg { color: var(--peach-strong); flex-shrink: 0; }
+.literasi-item__no { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--peach-soft); color: var(--peach-strong); font-family: var(--font-display); font-weight: 800; font-size: 20px; flex-shrink: 0; }
+.literasi-stimulus { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.literasi-stimulus .question__text { margin: 0; }
+.literasi-step { display: flex; flex-direction: column; gap: 10px; border: 2px solid transparent; }
+.literasi-step h2 { font-size: 20px; margin: 0; }
+.literasi-step__head { display: flex; gap: 8px; flex-wrap: wrap; }
+.literasi-step__perintah { font-weight: 700; }
+.literasi-hint { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--yellow-soft); }
+.literasi-hint svg { flex-shrink: 0; margin-top: 3px; color: var(--yellow-strong); }
+.literasi-feedback { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 14px; background: #fcf8fb; }
+.literasi-rekap { display: flex; flex-direction: column; gap: 14px; }
+.literasi-rekap .stats { grid-template-columns: repeat(2, 1fr); }
+.literasi-rekap__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.literasi-rekap__list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }

@@ -1,4 +1,4 @@
-import { Rocket, BookOpen, Lightbulb, PencilLine, Gamepad2, ChartColumn, UserRound, Trophy, Sparkles, CircleCheck, LogIn } from 'lucide-react'
+import { Rocket, BookOpen, Lightbulb, PencilLine, Gamepad2, ChartColumn, UserRound, Trophy, Sparkles, CircleCheck, LogIn, Brain } from 'lucide-react'
 import { ChibiParade } from '../components/Chibi.jsx'
 import { ProgressBar, Motivasi } from '../components/ui.jsx'
 import { useProgress } from '../ProgressContext.jsx'
@@ -12,6 +12,7 @@ const MENU = [
   { to: '/contoh', label: 'Contoh Soal', desc: 'Jawaban & pembahasan', icon: Lightbulb, color: 'blue' },
   { to: '/latihan', label: 'Latihan', desc: 'PG + uraian tiap bab', icon: PencilLine, color: 'mint' },
   { to: '/kuis', label: 'Kuis', desc: '10 PG + 5 uraian', icon: Gamepad2, color: 'lavender' },
+  { to: '/literasi', label: 'Literasi', desc: 'Soal langkah demi langkah', icon: Brain, color: 'peach' },
   { to: '/hasil', label: 'Hasil Belajar', desc: 'Nilai & riwayat', icon: ChartColumn, color: 'peach' },
   { to: '/profil', label: 'Profil', desc: 'Akun & tentang aplikasi', icon: UserRound, color: 'yellow' },
 ]

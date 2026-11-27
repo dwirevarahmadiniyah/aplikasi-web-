@@ -29,13 +29,17 @@ export function ProgressProvider({ children }) {
     return entry
   }, [])
 
+  const saveLiterasi = useCallback((soalId, rekap) => {
+    setProgress((p) => ({ ...p, literasi: { ...p.literasi, [soalId]: { ...rekap, date: new Date().toISOString() } } }))
+  }, [])
+
   const resetAll = useCallback(() => {
     clearProgress()
     setProgress(defaultProgress())
   }, [])
 
   return (
-    <ProgressContext.Provider value={{ progress, markMateri, saveLatihan, addQuizResult, resetAll }}>
+    <ProgressContext.Provider value={{ progress, markMateri, saveLatihan, addQuizResult, saveLiterasi, resetAll }}>
       {children}
     </ProgressContext.Provider>
   )

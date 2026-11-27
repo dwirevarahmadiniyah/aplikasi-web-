@@ -10,6 +10,14 @@ import { buddies } from '../src/data/buddies.js'
 import { parse, tryParse, equivalent, isSimplified } from '../src/utils/algebra.js'
 import { gradePG, gradeUraian, summarize } from '../src/utils/grading.js'
 import { shuffle, shuffleOptions, buildQuiz } from '../src/utils/quiz.js'
+import { periksaLangkah, rekapSoal } from '../src/utils/literasi.js'
+import { cekSoalLiterasi } from '../src/utils/clt.js'
+import fs from 'node:fs'
+
+const bacaJSON = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf8'))
+const temuan = bacaJSON('../content/temuan.json')
+const m9 = bacaJSON('../content/m9-literasi.json')
+const kasus = bacaJSON('../tests/fixtures/mesin-kasus.json')
 
 let passed = 0
 let failed = 0
@@ -236,6 +244,52 @@ console.log('\n💾 localStorage')
     assert.deepEqual(loadProgress().quizHistory, [])
   })
 }
+
+console.log('\n🧠 Kode temuan & aturan CLT')
+const semuaKode = temuan.kode.map((k) => k.kode)
+test('kode temuan unik dan lengkap', () => {
+  assert.equal(new Set(semuaKode).size, semuaKode.length)
+  temuan.kode.forEach((k) => assert.ok(k.jenis && k.temuan, `${k.kode}: belum lengkap`))
+})
+test('setiap modul mencantumkan kode temuan yang valid', () => {
+  for (const m of [...materi, m9]) {
+    assert.ok(Array.isArray(m.kode), `${m.id}: field kode belum ada`)
+    m.kode.forEach((k) => assert.ok(semuaKode.includes(k), `${m.id}: kode ${k} tidak dikenal`))
+  }
+  m9.soal.forEach((s) => s.kode.forEach((k) => assert.ok(semuaKode.includes(k), `${s.id}: kode ${k} tidak dikenal`)))
+})
+test('semua kode temuan tercakup oleh bab 1–8', () => {
+  const tercakup = new Set(materi.flatMap((m) => m.kode))
+  const belum = semuaKode.filter((k) => !tercakup.has(k))
+  assert.deepEqual(belum, [], `belum tercakup: ${belum.join(', ')}`)
+})
+test('M9: aturan CLT (≤ 70 kata per layar, ≤ 6 langkah, ada hint & explain, rubrik sesuai skor)', () => {
+  const salah = m9.soal.flatMap(cekSoalLiterasi)
+  assert.deepEqual(salah, [], salah.join('; '))
+})
+test('M9: skor maksimal tiap soal = 10', () => {
+  m9.soal.forEach((s) => assert.equal(rekapSoal(s, {}).maks, m9.skorMaksPerSoal, s.id))
+})
+test('M9: kunci setiap langkah otomatis diterima pemeriksa', () => {
+  for (const s of m9.soal)
+    for (const l of s.langkah.filter((x) => x.tipe !== 'manual')) {
+      const r = periksaLangkah(l, l.kunci)
+      assert.equal(r.status, 'benar', `${l.id}: kunci "${l.kunci}" ditolak pemeriksa`)
+      if (l.cek) assert.equal(parse(l.cek.ekspr).evaluate(l.cek.nilai), l.nilai, `${l.id}: cek tidak cocok`)
+    }
+})
+
+console.log('\n⚖️  Kasus bersama: mesin JS = mesin Python (tests/fixtures/mesin-kasus.json)')
+const langkahById = Object.fromEntries(m9.soal.flatMap((s) => s.langkah).map((l) => [l.id, l]))
+test('kesetaraan bentuk aljabar', () => kasus.setara.forEach(([a, b, e]) => assert.equal(equivalent(a, b), e, `${a} ~ ${b}`)))
+test('bentuk paling sederhana', () => kasus.sederhana.forEach(([a, e]) => assert.equal(isSimplified(a), e, a)))
+test('tulisan tidak sah ditolak parser (tanpa eval)', () => kasus.gagal.forEach((a) => assert.equal(tryParse(a), null, a)))
+test('substitusi nilai', () => kasus.nilai.forEach(([a, v, e]) => assert.equal(parse(a).evaluate(v), e, a)))
+test('pemeriksaan langkah M9', () =>
+  kasus.langkah.forEach(([id, j, st, sk]) => {
+    const r = periksaLangkah(langkahById[id], j)
+    assert.deepEqual([r.status, r.skor], [st, sk], `${id} "${j}"`)
+  }))
 
 console.log('\n🧸 Karakter')
 test('ada 7 karakter chibi', () => assert.equal(buddies.length, 7))

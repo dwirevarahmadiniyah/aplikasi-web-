@@ -38,10 +38,10 @@ export default function Login() {
             <p className="hint">Nama dan kelasmu akan tampil di Beranda, Hasil Belajar, dan Profil.</p>
 
             <label className="field">
-              <span><UserRound size={16} /> Nama lengkap</span>
+              <span><UserRound size={16} /> Nama panggilan</span>
               <input
-                type="text" name="nama" autoComplete="name" maxLength={BATAS.nama}
-                placeholder="Contoh: Siti Aisyah" value={nama}
+                type="text" name="nama" autoComplete="nickname" maxLength={BATAS.nama}
+                placeholder="Contoh: Rani" value={nama}
                 onChange={(e) => { setNama(e.target.value); setError('') }}
                 aria-invalid={!!error && !nama.trim()}
               />
@@ -65,7 +65,7 @@ export default function Login() {
             ) : (
               <button type="button" className="btn btn--ghost btn--sm" onClick={() => navigate('/')}><House size={16} /> Lewati, belajar sebagai Tamu</button>
             )}
-            <p className="hint">Data hanya disimpan di perangkat ini, tanpa kata sandi.</p>
+            <p className="hint">Cukup nama panggilan, tidak perlu nama lengkap. Data hanya disimpan di perangkat ini.</p>
           </form>
       </section>
     </div>
