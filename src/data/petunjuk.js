@@ -1,0 +1,105 @@
+// =====================================================================
+// PETUNJUK (HINT) UNTUK SETIAP SOAL LATIHAN DAN KUIS
+// Aturan CLT: setiap soal punya petunjuk. Petunjuk mengarahkan cara berpikir
+// TANPA memberi jawaban akhir (diuji otomatis: petunjuk tidak boleh memuat kunci).
+// Ditampilkan di Latihan lewat tombol "Minta Petunjuk".
+// Kode temuan yang dijawab: IL01 (unsur suku), IL02 (tanda negatif),
+// K01 (arti variabel), K02 (rumus dulu), GL01 (kesimpulan & satuan).
+// =====================================================================
+
+export const petunjuk = {
+  // ---------------------------------------------------------------- BAB 1
+  'l1-1': 'Bentuk aljabar selalu memuat huruf (variabel). Cari pilihan yang ada hurufnya.',
+  'l1-2': 'Lihat suku yang memuat y. Jika di depan y tidak ada angka, angkanya dianggap 1. Tandanya ikut.',
+  'l1-3': 'Ubah kalimat sedikit demi sedikit: "n dikalikan 4" dulu, baru "ditambah 3".',
+  'l1-4': 'Konstanta adalah suku tanpa huruf. Tanda di depannya ikut dihitung.',
+  'l1-5': 'Suku dipisahkan oleh tanda + dan −. Hitung semua bagiannya, termasuk yang tanpa huruf.',
+  'l1-6': 'Pada 3x + 7: mana yang berupa huruf, dan mana yang hanya angka tanpa huruf?',
+  // ---------------------------------------------------------------- BAB 2
+  'l2-1': 'Hitung dulu ada berapa suku. Nama jenisnya mengikuti banyak sukunya.',
+  'l2-2': 'Periksa tiga unsur tiap suku: variabel dan pangkatnya harus sama. Koefisien boleh beda.',
+  'l2-3': 'Variabelnya harus x dan y, masing-masing berpangkat 1. Urutan huruf tidak berpengaruh.',
+  'l2-4': 'Pisahkan suku berdasarkan tanda + dan −. Jangan lupa menghitung konstanta.',
+  'l2-5': 'Cari suku lain yang variabelnya m dengan pangkat 1. Hati-hati: m² berbeda dengan m.',
+  'l2-6': 'Berapa pangkat x pada 2x? Berapa pangkat x pada 2x²? Apa syarat dua suku disebut sejenis?',
+  // ---------------------------------------------------------------- BAB 3
+  'l3-1': 'Kedua suku sejenis. Jumlahkan koefisiennya, variabelnya tetap.',
+  'l3-2': 'Kelompokkan suku yang variabelnya sama dulu, baru jumlahkan koefisiennya.',
+  'l3-3': 'Kelompokkan suku x² dengan x², dan suku x dengan x. Perhatikan tanda minus.',
+  'l3-4': 'Suku sejenis: jumlahkan angka di depan y.',
+  'l3-5': 'Buka kurung, lalu kumpulkan suku m bersama m dan suku n bersama n.',
+  'l3-6': 'Kelompokkan tiga jenis suku: a², a, dan konstanta. Hitung satu per satu.',
+  // ---------------------------------------------------------------- BAB 4
+  'l4-1': 'Suku sejenis: kurangkan koefisiennya, variabelnya tetap.',
+  'l4-2': 'Tanda minus di depan kurung mengubah tanda SETIAP suku di dalam kurung.',
+  'l4-3': '"Kurangkan A dari B" artinya B − A. Tulis dulu dengan kurung, lalu buka kurungnya.',
+  'l4-4': 'Kurangkan angka di depan p.',
+  'l4-5': 'Buka kurung kedua dengan membalik semua tandanya, lalu kelompokkan suku sejenis.',
+  'l4-6': 'Balik tanda semua suku di kurung kedua. Lalu kelompokkan a², a, dan konstanta.',
+  // ---------------------------------------------------------------- BAB 5
+  'l5-1': 'Sifat distributif: angka di luar kurung dikalikan ke SETIAP suku di dalam kurung.',
+  'l5-2': 'Kalikan angkanya dengan angka, hurufnya dengan huruf. x · x ditulis sebagai x berpangkat.',
+  'l5-3': 'Kalikan −2 ke setiap suku. Ingat: negatif × negatif = positif.',
+  'l5-4': 'Kalikan 5 dengan 2y, lalu 5 dengan −3. Tanda minus ikut.',
+  'l5-5': 'Kalikan angka dengan angka, lalu tulis kedua hurufnya berdampingan.',
+  'l5-6': 'Kalikan 3x ke setiap suku di dalam kurung. x dikali x menjadi x².',
+  // ---------------------------------------------------------------- BAB 6
+  'l6-1': 'Bagi angkanya saja. Variabelnya tetap.',
+  'l6-2': 'Bagi angka dengan angka, lalu x² dibagi x. Pangkatnya dikurangi.',
+  'l6-3': 'Bagi SETIAP suku di dalam kurung dengan 4.',
+  'l6-4': 'Bagi koefisiennya: 15 dibagi 5. Variabel a tetap.',
+  'l6-5': 'Bagi 18 dengan 6. Untuk x³ : x, kurangkan pangkatnya.',
+  'l6-6': 'Bagi setiap suku dengan 7m: suku pertama dulu, lalu suku kedua.',
+  // ---------------------------------------------------------------- BAB 7
+  'l7-1': 'Kumpulkan suku x bersama x dan suku y bersama y. Perhatikan tanda tiap suku.',
+  'l7-2': 'Buka kedua kurung dulu, lalu kelompokkan suku a dan suku b.',
+  'l7-3': 'Buka kurung. Minus di depan kurung kedua membalik tanda di dalamnya.',
+  'l7-4': 'Pisahkan suku a dan konstanta. Hitung masing-masing.',
+  'l7-5': 'Buka kurung 4(x + 2) dulu, baru gabungkan dengan −3x.',
+  'l7-6': 'Buka kedua kurung. Lalu kelompokkan suku y dan konstanta.',
+  // ---------------------------------------------------------------- BAB 8
+  'l8-1': 'Tulis rumusnya dulu: keliling = 2 × (panjang + lebar). Lalu masukkan bentuk aljabarnya.',
+  'l8-2': 'Tulis bentuk aljabarnya dulu (2d + 3a), baru masukkan nilai d dan a.',
+  'l8-3': 'Tentukan dulu arti r. "3 kali umur Rio" lalu "ditambah 4".',
+  'l8-4': 'Isi semua kotak = banyak kotak × isi tiap kotak. Lalu dikurangi yang diberikan.',
+  'l8-5': 'Tulis bentuk aljabarnya dulu: harga 3 kg = 3 × x. Lalu masukkan nilai x.',
+  'l8-6': 'Tulis rumus keliling persegi dalam x dulu (4 × sisi). Baru masukkan x = 5. Jangan lupa satuan.',
+  // ---------------------------------------------------------------- KUIS PG
+  'k1-1': 'Konstanta adalah suku yang tidak memuat huruf.',
+  'k1-2': 'Koefisien adalah angka tepat di depan variabel a.',
+  'k1-3': 'Perhatikan urutannya: yang dikerjakan dulu ditulis di dalam kurung.',
+  'k2-1': 'Pisahkan suku dengan tanda + dan −, lalu hitung.',
+  'k2-2': 'Variabel dan pangkatnya harus sama. Urutan huruf boleh berbeda.',
+  'k2-3': 'Suku tiga = bentuk yang memiliki tepat tiga suku.',
+  'k3-1': 'Suku sejenis: jumlahkan koefisiennya.',
+  'k3-2': 'Kelompokkan suku a bersama a, dan suku b bersama b.',
+  'k3-3': 'Kelompokkan x² dengan x², dan x dengan x. Perhatikan tanda minus.',
+  'k4-1': 'Kurangkan koefisiennya, variabelnya tetap.',
+  'k4-2': 'Minus di depan kurung membalik tanda setiap suku di dalam kurung.',
+  'k4-3': 'Minus di depan kurung membalik tanda. Ingat: −(−2m) menjadi positif.',
+  'k5-1': 'Kalikan 3 ke setiap suku di dalam kurung.',
+  'k5-2': 'Angka dikali angka, y dikali y menjadi y berpangkat.',
+  'k5-3': 'Kalikan 2x ke setiap suku di dalam kurung.',
+  'k6-1': 'Bagi angkanya, lalu kurangkan pangkat x.',
+  'k6-2': 'Bagi setiap suku di dalam kurung dengan 5.',
+  'k6-3': 'Bagi angkanya, lalu a² : a. Variabel b tetap.',
+  'k7-1': 'Buka kurung dulu, lalu gabungkan suku a dan konstanta.',
+  'k7-2': 'Kalikan −2 ke setiap suku dalam kurung. Tanda minus ikut.',
+  'k7-3': 'Buka kedua kurung. Minus di depan kurung kedua membalik tandanya.',
+  'k8-1': 'Ganti x dengan 5. Kerjakan perkalian dulu, baru penjumlahan.',
+  'k8-2': 'Arti d = harga 1 donat. Harga 7 donat, lalu tambahkan biaya parkir.',
+  'k8-3': 'Keliling persegi = 4 × sisi. Sisinya (x + 2), lalu buka kurung.',
+  // ---------------------------------------------------------------- KUIS URAIAN
+  u1: 'Koefisien q adalah angka di depan q. Tanda di depannya ikut.',
+  u2: 'Pisahkan dengan tanda + dan −. Ingat: −a juga satu suku.',
+  u3: 'Kelompokkan suku x dan suku y. Perhatikan tanda negatif.',
+  u4: 'Kelompokkan m² bersama m², dan m bersama m.',
+  u5: 'Minus di depan kurung kedua membalik tanda: −(−7) menjadi positif.',
+  u6: 'Kalikan −2 ke setiap suku. Negatif × negatif = positif.',
+  u7: 'Kalikan setiap suku kurung pertama dengan setiap suku kurung kedua (4 perkalian), lalu kelompokkan.',
+  u8: 'Bagi setiap suku dengan 4x, satu per satu.',
+  u9: 'Buka 3(2y + 1) dulu. Lalu buka −2(y − 4): hati-hati, −2 × −4 bernilai positif.',
+  u10: 'Ganti x dengan 3. Hitung pangkat dulu, lalu perkalian, lalu penjumlahan dan pengurangan.',
+  u11: 'Tulis bentuk aljabarnya dulu: 3b + 2p. Lalu masukkan nilai b dan p.',
+  u12: 'Tentukan dulu arti x (misalnya harga satu barang). "3x" = 3 barang, "+ 5" = biaya tambahan tetap.',
+}

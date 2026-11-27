@@ -59,6 +59,11 @@ try {
     await p.getByRole('button', { name: 'Periksa' }).click()
     await p.locator('.literasi-feedback').scrollIntoViewIfNeeded()
   })
+  await shoot(phone, 'm-literasi-ml2', 'literasi-ml2', (p) => p.getByRole('button', { name: 'Minta Petunjuk' }).click())
+  await shoot(phone, 'm-latihan-hint', 'latihan-bab4', async (p) => {
+    await p.locator('.btn-petunjuk').nth(1).click()
+    await p.locator('.question').nth(1).scrollIntoViewIfNeeded()
+  })
   await shoot({ ...phone, full: true }, 'm-home-full', 'beranda')
   await shoot(laptop, 'd-login', 'login')
   await shoot(laptop, 'd-hasil', 'hasil')

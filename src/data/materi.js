@@ -69,6 +69,12 @@ export const materi = [
         isi: [
           'Jika harga 1 buku b rupiah dan 1 pensil p rupiah, harga 3 buku dan 2 pensil ditulis 3b + 2p.',
           'Jika umur Adik a tahun dan Kakak 5 tahun lebih tua, umur Kakak ditulis a + 5.',
+          'Biasakan menulis arti hurufnya lebih dulu, misalnya "b = harga 1 buku (rupiah)". Dengan begitu, bentuk aljabarmu punya makna.',
+        ],
+      },
+      {
+        judul: 'Mengubah kalimat menjadi bentuk aljabar',
+        isi: [
           'Kata kunci: "lebih dari / ditambah" → +, "kurang dari / dikurangi" → −, "kali / lipat" → ×, "dibagi" → :.',
           'Hati-hati: "5 kurang dari x" ditulis x − 5, bukan 5 − x.',
         ],
@@ -83,9 +89,9 @@ export const materi = [
       {
         soal: 'Tentukan variabel, koefisien, konstanta, dan banyak suku dari 5x − 3y + 7.',
         langkah: [
-          { teks: 'Pisahkan suku berdasarkan tanda + dan −.', hasil: '5x,  −3y,  +7', alasan: 'Tanda ikut dengan suku di belakangnya.' },
+          { teks: 'Pisahkan suku berdasarkan tanda + dan −.', hasil: '5x,  −3y,  +7', alasan: 'Tanda ikut suku di belakangnya.' },
           { teks: 'Cari hurufnya.', hasil: 'Variabel: x dan y', alasan: 'Variabel selalu berupa huruf.' },
-          { teks: 'Cari angka di depan setiap variabel.', hasil: 'Koefisien x = 5, koefisien y = −3', alasan: 'Tanda minus di depan 3y ikut menjadi bagian koefisien.' },
+          { teks: 'Cari angka di depan setiap variabel.', hasil: 'Koefisien x = 5, koefisien y = −3', alasan: 'Tanda minus ikut.' },
           { teks: 'Cari suku tanpa huruf.', hasil: 'Konstanta = 7', alasan: 'Suku 7 tidak memuat variabel.' },
           { teks: 'Hitung banyak suku.', hasil: '3 suku', alasan: 'Ada tiga bagian yang dipisahkan tanda + dan −.' },
         ],
@@ -506,7 +512,7 @@ export const materi = [
         judul: 'Pembagian variabel dengan pangkat sederhana',
         isi: [
           'Variabel sama yang dibagi, pangkatnya dikurangkan: x² : x = x, x³ : x = x², dan x : x = 1.',
-          'Alasannya: x³ = x · x · x. Jika dibagi x, satu x hilang sehingga tersisa x · x = x².',
+          'Alasannya: x³ = x · x · x. Dibagi x, satu x hilang dan tersisa x · x = x².',
           'Contoh: 12a³b : 4ab = 3a², karena 12 : 4 = 3, a³ : a = a², dan b : b = 1.',
         ],
       },

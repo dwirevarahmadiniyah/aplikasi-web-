@@ -46,7 +46,10 @@ export function LiterasiList() {
           )
         })}
       </div>
-      <p className="hint">Soal 1–3 sedang disiapkan dan akan ditambahkan pada tahap berikutnya.</p>
+      <p className="hint">
+        Skor tiap soal 0–10, total 40. Nilai = total skor ÷ 40 × 100. Kategori:{' '}
+        {modul.kategori.map((k, i, a) => `${k.label} ${k.min === 0 ? `< ${a[i - 1].min}` : `${k.min}–${i === 0 ? 100 : a[i - 1].min - 1}`}`).join('; ')}. Nilai akhir ditentukan guru.
+      </p>
     </div>
   )
 }
@@ -145,6 +148,7 @@ export function LiterasiDetail({ id }) {
         )}
 
         {h?.status === 'format' && <p className="form-error" role="alert">Tulisan belum dikenali. Contoh penulisan: {l.contohFormat}</p>}
+        {h?.status === 'setara' && <p className="form-error" role="alert">Hasilmu setara, tetapi belum dijabarkan atau disederhanakan sampai akhir.</p>}
         {h?.status === 'kosong' && <p className="form-error" role="alert">Tulis jawabanmu dulu, ya.</p>}
 
         {terkunci && (

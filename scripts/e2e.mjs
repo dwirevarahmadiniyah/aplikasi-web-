@@ -308,7 +308,8 @@ try {
 
   await test('Literasi M9: langkah demi langkah, petunjuk, kunci tidak bocor, skor otomatis', async () => {
     await go(page, 'literasi')
-    await page.locator('.literasi-item').first().click()
+    expect((await page.locator('.literasi-item').count()) === 4, '4 soal literasi')
+    await go(page, 'literasi-ml4')
     await page.waitForSelector('.literasi-step')
     await page.getByRole('button', { name: 'Minta Petunjuk' }).click()
     expect(await page.locator('.literasi-hint').isVisible(), 'petunjuk muncul')
@@ -334,6 +335,21 @@ try {
     const t = await page.locator('main').innerText()
     expect(t.includes('2/5') && t.includes('Diperiksa guru'), 'rekap: skor otomatis 2/5 dan 5 poin guru')
     expect((await progress(page)).literasi.ml4.otomatis === 2, 'tersimpan di progres')
+  })
+
+  await test('Literasi Soal 3: hasil setara tetapi belum dijabarkan tidak dihitung benar', async () => {
+    await go(page, 'literasi-ml3')
+    await page.getByLabel(/Jabarkan 3\(2y \+ 1\)/).fill('3(2y + 1)')
+    await page.getByRole('button', { name: 'Periksa' }).click()
+    expect(await page.locator('.literasi-feedback .status--setara').isVisible(), 'status belum paling sederhana')
+    expect(await page.getByText('Skor 0/3').isVisible(), 'skor 0')
+  })
+
+  await test('Latihan: setiap soal punya tombol Minta Petunjuk', async () => {
+    await go(page, 'latihan-bab4')
+    expect((await page.locator('.btn-petunjuk').count()) === 6, '6 tombol petunjuk')
+    await page.locator('.btn-petunjuk').first().click()
+    expect(await page.locator('.question .literasi-hint').first().isVisible(), 'petunjuk tampil')
   })
 
   await test('Reset progres memakai konfirmasi di halaman', async () => {

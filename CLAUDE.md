@@ -18,7 +18,7 @@ jelaskan dengan bahasa sederhana dan tulis perintah lengkap yang tinggal disalin
 | `start.bat` (klik dua kali) | Menjalankan aplikasi di http://localhost:5173 |
 | `npm test` | Tes konten, kunci jawaban, aturan CLT, kode temuan, kasus bersama mesin JS |
 | `npm run test:api` | pytest backend + mesin Python (kasus bersama yang sama) |
-| `npm run audit-clt` | Laporan aturan CLT untuk bab 1–8 (daftar pekerjaan Tahap 2) |
+| `npm run audit-clt` | Laporan aturan CLT untuk bab 1–8 (aturan yang sama juga tes wajib di `npm test`) |
 | `npm run check` | Semua tes + build + uji browser |
 | Backend | `cd apps\api` lalu `.venv\Scripts\python -m uvicorn main:app --reload --port 8000` |
 

@@ -11,7 +11,7 @@ import { parse, tryParse, equivalent, isSimplified } from '../src/utils/algebra.
 import { gradePG, gradeUraian, summarize } from '../src/utils/grading.js'
 import { shuffle, shuffleOptions, buildQuiz } from '../src/utils/quiz.js'
 import { periksaLangkah, rekapSoal } from '../src/utils/literasi.js'
-import { cekSoalLiterasi } from '../src/utils/clt.js'
+import { cekSoalLiterasi, auditKonten } from '../src/utils/clt.js'
 import fs from 'node:fs'
 
 const bacaJSON = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf8'))
@@ -266,6 +266,15 @@ test('semua kode temuan tercakup oleh bab 1–8', () => {
 test('M9: aturan CLT (≤ 70 kata per layar, ≤ 6 langkah, ada hint & explain, rubrik sesuai skor)', () => {
   const salah = m9.soal.flatMap(cekSoalLiterasi)
   assert.deepEqual(salah, [], salah.join('; '))
+})
+test('bab 1–8: aturan CLT (≤ 70 kata per layar, ≤ 6 langkah, hint & pembahasan, hint tidak membocorkan jawaban)', () => {
+  const soal = [...Object.values(latihan).flatMap((l) => [...l.pg, ...l.uraian]), ...bankPG, ...bankUraian]
+  const salah = auditKonten({ materi, contohSoal, soal })
+  assert.deepEqual(salah, [], salah.join('; '))
+})
+test('M9: berisi 4 soal (satu untuk tiap proses literasi), total skor 40', () => {
+  assert.deepEqual(m9.soal.map((s) => s.nomor), [1, 2, 3, 4])
+  assert.equal(m9.soal.reduce((t, s) => t + rekapSoal(s, {}).maks, 0), 40)
 })
 test('M9: skor maksimal tiap soal = 10', () => {
   m9.soal.forEach((s) => assert.equal(rekapSoal(s, {}).maks, m9.skorMaksPerSoal, s.id))

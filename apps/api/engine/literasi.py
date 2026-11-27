@@ -4,7 +4,7 @@ Benar/salah SELALU ditentukan kode ini, bukan AI.
 """
 from __future__ import annotations
 
-from .aljabar import constant_value, equivalent, is_constant, try_parse
+from .aljabar import constant_value, equivalent, is_constant, is_simplified, try_parse
 
 
 def periksa_langkah(langkah: dict, jawaban: object) -> dict:
@@ -20,6 +20,8 @@ def periksa_langkah(langkah: dict, jawaban: object) -> dict:
         benar = is_constant(siswa) and abs(constant_value(siswa) - langkah["nilai"]) < 1e-6
         return {"status": "benar", "skor": langkah["maks"]} if benar else {"status": "salah", "skor": 0}
     if equivalent(siswa, langkah["kunci"]):
+        if langkah.get("sederhana") and not is_simplified(teks):
+            return {"status": "setara", "skor": 0}
         return {"status": "benar", "skor": langkah["maks"]}
     return {"status": "salah", "skor": 0}
 

@@ -7,7 +7,10 @@
 //                 tipe 'manual'   (perlu diperiksa guru memakai `rubrik`)
 // Pembahasan    : { konsep, langkah[], alasan }
 // Field `cek`   : dipakai tes otomatis untuk membuktikan kunci benar.
+// Field `hint`  : petunjuk dari src/data/petunjuk.js (dipasang di bagian bawah file).
 // =====================================================================
+
+import { petunjuk } from './petunjuk.js'
 
 export const P = (konsep, langkah, alasan) => ({ konsep, langkah, alasan })
 
@@ -182,3 +185,6 @@ export const latihan = {
     ],
   },
 }
+
+// Pasang petunjuk (hint) ke setiap soal latihan
+for (const bab of Object.values(latihan)) for (const q of [...bab.pg, ...bab.uraian]) q.hint = petunjuk[q.id]

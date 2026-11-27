@@ -4,11 +4,13 @@
 // WAJIB diterapkan juga di sana (diuji dengan tests/fixtures/mesin-kasus.json).
 //
 // Benar/salah SELALU ditentukan kode ini, bukan AI.
-//  ekspresi -> benar jika SETARA dengan kunci (4(x + 2) dan 4x + 8 sama-sama benar)
+//  ekspresi -> benar jika SETARA dengan kunci (4(x + 2) dan 4x + 8 sama-sama benar);
+//              jika langkah.sederhana = true, harus juga ditulis paling sederhana
+//              (setara tetapi belum dijabarkan -> status 'setara', skor 0)
 //  angka    -> benar jika bernilai sama dengan `nilai` (satuan & Rp boleh ditulis)
 //  manual   -> tidak diberi skor otomatis; diperiksa guru memakai rubrik
 // =====================================================================
-import { tryParse } from './algebra.js'
+import { tryParse, isSimplified } from './algebra.js'
 
 export function periksaLangkah(langkah, jawaban) {
   const text = String(jawaban ?? '').trim()
@@ -21,7 +23,10 @@ export function periksaLangkah(langkah, jawaban) {
     return benar ? { status: 'benar', skor: langkah.maks } : { status: 'salah', skor: 0 }
   }
   const kunci = tryParse(langkah.kunci)
-  if (kunci && siswa.equals(kunci)) return { status: 'benar', skor: langkah.maks }
+  if (kunci && siswa.equals(kunci)) {
+    if (langkah.sederhana && !isSimplified(text)) return { status: 'setara', skor: 0 }
+    return { status: 'benar', skor: langkah.maks }
+  }
   return { status: 'salah', skor: 0 }
 }
 

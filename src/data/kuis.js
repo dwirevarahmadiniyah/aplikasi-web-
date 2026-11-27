@@ -4,6 +4,7 @@
 // Soal yang dipakai pada sesi sebelumnya diusahakan tidak muncul lagi.
 // =====================================================================
 import { P, pg, ekspresi, angka, manual } from './latihan.js'
+import { petunjuk } from './petunjuk.js'
 
 export const JUMLAH_PG = 10
 export const JUMLAH_URAIAN = 5
@@ -97,3 +98,6 @@ export const bankUraian = [
     P('3x berarti 3 kali suatu nilai; + 5 berarti tambahan tetap sebesar 5.', ['Tentukan arti x (misalnya harga satuan, umur, atau panjang).', 'Buat cerita dengan "3 buah / 3 kali" untuk 3x.', 'Tambahkan nilai tetap 5 untuk + 5.'], 'Soal cerita benar jika kalimatnya menghasilkan tepat 3x + 5 dan arti x dijelaskan.'),
     ['Skor 2: cerita memuat "3 kali" sesuatu yang diwakili x (menghasilkan 3x).', 'Skor 1: cerita memuat tambahan tetap 5 (menghasilkan + 5).', 'Skor 2: arti x dijelaskan dengan jelas.', 'Skor maksimal 5.']),
 ]
+
+// Pasang petunjuk (hint) ke setiap soal kuis
+for (const q of [...bankPG, ...bankUraian]) q.hint = petunjuk[q.id]

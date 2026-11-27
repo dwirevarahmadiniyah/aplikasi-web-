@@ -93,7 +93,7 @@ export const contohSoal = {
       { ekspr: '(s + 5) + (s − 4 + 5)', nilai: { s: 12 }, hasil: 30 }),
     c('Sulit', 'Persegi panjang memiliki panjang (2x + 1) cm dan lebar (x + 3) cm. Tentukan keliling dan luasnya, lalu hitung jika x = 2.', 'K = (6x + 8) cm = 20 cm;  L = (2x² + 7x + 3) cm² = 25 cm²',
       'K = 2(p + l);  L = p × l;  (a + b)(c + d) = ac + ad + bc + bd',
-      [L('K = 2((2x + 1) + (x + 3)) = 2(3x + 4) = 6x + 8.', 'Jumlahkan p dan l, lalu distributif.'), L('L = (2x + 1)(x + 3) = 2x² + 6x + x + 3 = 2x² + 7x + 3.', 'Kalikan setiap suku, lalu gabungkan 6x + x.'), L('x = 2: K = 12 + 8 = 20; L = 8 + 14 + 3 = 25.', 'Substitusi. Cek: p = 5, l = 5, L = 25. ✔')],
+      [L('K = 2((2x + 1) + (x + 3)) = 2(3x + 4) = 6x + 8.', 'Jumlahkan p dan l dulu.'), L('L = (2x + 1)(x + 3) = 2x² + 6x + x + 3 = 2x² + 7x + 3.', 'Kalikan setiap suku.'), L('x = 2: K = 12 + 8 = 20; L = 8 + 14 + 3 = 25.', 'Ukurannya positif, jadi wajar. ✔')],
       { ekspr: '(2x + 1)(x + 3)', nilai: { x: 2 }, hasil: 25 }),
   ],
 }

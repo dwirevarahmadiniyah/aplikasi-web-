@@ -1,8 +1,20 @@
 // Komponen soal: pilihan ganda, uraian, dan pembahasan lengkap.
+import { useState } from 'react'
 import { CircleCheck, CircleX, CircleMinus, ClipboardCheck, Lightbulb, ListOrdered, KeyRound } from 'lucide-react'
 import { STATUS_LABEL, pedomanOtomatis } from '../utils/grading.js'
 
 const LETTERS = ['A', 'B', 'C', 'D']
+
+/** Tombol "Minta Petunjuk": petunjuk tampil hanya jika siswa memintanya (tidak berisi jawaban akhir) */
+export function TombolPetunjuk({ hint }) {
+  const [buka, setBuka] = useState(false)
+  if (!hint) return null
+  return buka ? (
+    <div className="literasi-hint" role="note"><Lightbulb size={16} /> <span><b>Petunjuk:</b> {hint}</span></div>
+  ) : (
+    <button type="button" className="btn btn--soft btn--sm btn-petunjuk" onClick={() => setBuka(true)}><Lightbulb size={16} /> Minta Petunjuk</button>
+  )
+}
 
 export function StatusBadge({ status }) {
   const Icon = status === 'benar' ? CircleCheck : status === 'manual' ? ClipboardCheck : status === 'kosong' ? CircleMinus : CircleX
@@ -19,7 +31,7 @@ export function StatusBadge({ status }) {
  *  'kuis'    -> tanpa feedback, jawaban boleh diganti sampai kuis dikumpulkan
  *  'review'  -> setelah dikumpulkan: tampilkan pilihan siswa dan kunci
  */
-export function PilihanGanda({ q, nomor, total, selected, onSelect, mode = 'kuis' }) {
+export function PilihanGanda({ q, nomor, total, selected, onSelect, mode = 'kuis', petunjuk = false }) {
   const answered = selected !== null && selected !== undefined
   const locked = mode === 'review' || (mode === 'latihan' && answered)
   return (
@@ -60,11 +72,12 @@ export function PilihanGanda({ q, nomor, total, selected, onSelect, mode = 'kuis
           <strong>{selected === q.jawaban ? '🎉 Benar! Kamu hebat!' : '😅 Belum tepat. Kunci dan pembahasan muncul setelah latihan dikumpulkan.'}</strong>
         </div>
       )}
+      {petunjuk && !locked && <TombolPetunjuk hint={q.hint} />}
     </div>
   )
 }
 
-export function Uraian({ q, nomor, total, value, onChange, disabled }) {
+export function Uraian({ q, nomor, total, value, onChange, disabled, petunjuk = false }) {
   const id = `jawaban-${q.id}`
   return (
     <div className="card question">
@@ -91,6 +104,7 @@ export function Uraian({ q, nomor, total, value, onChange, disabled }) {
           </small>
         </>
       )}
+      {petunjuk && !disabled && <TombolPetunjuk hint={q.hint} />}
     </div>
   )
 }

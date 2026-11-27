@@ -132,14 +132,14 @@ export function LatihanDetail({ id }) {
 
       <h2 className="section-title">A. Pilihan Ganda</h2>
       {soal.pg.map((q, i) => (
-        <PilihanGanda key={q.id} q={q} nomor={i + 1} total={total} selected={s.pg[i]} mode="latihan"
+        <PilihanGanda key={q.id} q={q} nomor={i + 1} total={total} selected={s.pg[i]} mode="latihan" petunjuk
           onSelect={(c) => update((prev) => ({ ...prev, pg: prev.pg.map((v, j) => (j === i ? c : v)) }))} />
       ))}
 
       <h2 className="section-title">B. Uraian</h2>
       {soal.uraian.map((q, i) => (
         <Uraian key={q.id} q={q} nomor={soal.pg.length + i + 1} total={total} value={s.uraian[i]}
-          onChange={(v) => update((prev) => ({ ...prev, uraian: prev.uraian.map((x, j) => (j === i ? v : x)) }))} />
+          onChange={(v) => update((prev) => ({ ...prev, uraian: prev.uraian.map((x, j) => (j === i ? v : x)) }))} petunjuk />
       ))}
 
       <button className="btn btn--primary btn--lg" onClick={() => (terjawab < total ? setConfirm(true) : kumpulkan())}>

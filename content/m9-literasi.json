@@ -3,10 +3,370 @@
   "judul": "Literasi Matematika",
   "deskripsi": "Soal Mathematical Literacy dikerjakan langkah demi langkah.",
   "kelas": "VII–VIII SMP",
-  "kode": ["IL01", "IL02", "EL01", "K01", "K02", "GL01"],
+  "kode": [
+    "IL01",
+    "IL02",
+    "EL01",
+    "K01",
+    "K02",
+    "GL01"
+  ],
   "skorMaksPerSoal": 10,
-  "catatan": "Tahap 1: baru Soal 4 sebagai contoh. Soal 1–3 ditulis pada Tahap 2.",
+  "catatan": "Empat soal sesuai Kisi-kisi dan Pedoman Penskoran (skor 0–10 per soal, total 40).",
   "soal": [
+    {
+      "id": "ml1",
+      "nomor": 1,
+      "proses": "Mathematical Reasoning",
+      "prosesId": "Penalaran matematis",
+      "level": "C4 (menganalisis)",
+      "sumber": "Latihan Bab 2 Uraian Soal 3",
+      "kode": [
+        "IL01"
+      ],
+      "stimulus": "Jelaskan mengapa 2x dan 2x² bukan suku sejenis, padahal koefisiennya sama!",
+      "langkah": [
+        {
+          "id": "ml1-1",
+          "judul": "Mengidentifikasi unsur kedua suku",
+          "perintah": "Tulis koefisien, variabel, dan pangkat dari 2x. Lalu tulis juga untuk 2x².",
+          "tipe": "manual",
+          "maks": 3,
+          "hint": "Koefisien = angka di depan huruf. Jika pangkat tidak ditulis, pangkatnya 1.",
+          "explain": "2x: koefisien 2, variabel x, pangkat 1. 2x²: koefisien 2, variabel x, pangkat 2.",
+          "rubrik": [
+            {
+              "skor": 3,
+              "teks": "Unsur kedua suku (koefisien, variabel, pangkat) diidentifikasi lengkap"
+            },
+            {
+              "skor": 2,
+              "teks": "Hanya mengidentifikasi variabel dan pangkat tanpa merinci keduanya"
+            },
+            {
+              "skor": 1,
+              "teks": "Hanya menyebutkan koefisien sama atau variabel sama"
+            },
+            {
+              "skor": 0,
+              "teks": "Tidak ada atau salah"
+            }
+          ]
+        },
+        {
+          "id": "ml1-2",
+          "judul": "Membandingkan variabel dan pangkat",
+          "perintah": "Bandingkan kedua suku. Apa yang sama dan apa yang berbeda? Tulis nilai pangkatnya.",
+          "tipe": "manual",
+          "maks": 3,
+          "hint": "Bandingkan variabelnya dulu. Lalu bandingkan pangkatnya: berapa pangkat x pada 2x, dan pada 2x²?",
+          "explain": "Variabelnya sama, yaitu x. Pangkatnya berbeda: 1 dan 2 (1 ≠ 2).",
+          "rubrik": [
+            {
+              "skor": 3,
+              "teks": "Membandingkan kesamaan variabel dan perbedaan pangkat (1 dan 2) secara tepat"
+            },
+            {
+              "skor": 2,
+              "teks": "Menyebutkan pangkat berbeda tanpa menuliskan nilai pangkatnya"
+            },
+            {
+              "skor": 1,
+              "teks": "Perbandingan kurang tepat"
+            },
+            {
+              "skor": 0,
+              "teks": "Tidak ada atau salah"
+            }
+          ]
+        },
+        {
+          "id": "ml1-3",
+          "judul": "Alasan matematis",
+          "perintah": "Apa syarat dua suku disebut sejenis? Apakah koefisien ikut menentukan?",
+          "tipe": "manual",
+          "maks": 2,
+          "hint": "Ingat contoh 3a dan 5a yang sejenis. Apa yang sama dari keduanya? Apakah koefisiennya sama?",
+          "explain": "Dua suku sejenis jika variabel dan pangkat tiap variabelnya sama. Koefisien tidak menentukan sejenis atau tidak.",
+          "rubrik": [
+            {
+              "skor": 2,
+              "teks": "Menjelaskan syarat suku sejenis (variabel dan pangkat sama) serta peran koefisien"
+            },
+            {
+              "skor": 1,
+              "teks": "Hanya menyebutkan syarat suku sejenis tanpa menyinggung koefisien"
+            },
+            {
+              "skor": 0,
+              "teks": "Tanpa alasan"
+            }
+          ]
+        },
+        {
+          "id": "ml1-4",
+          "judul": "Kesimpulan",
+          "perintah": "Tulis kesimpulanmu dalam satu kalimat lengkap.",
+          "tipe": "manual",
+          "maks": 2,
+          "hint": "Mulai dengan \"Jadi, 2x dan 2x² ...\" lalu sebutkan alasannya.",
+          "explain": "Jadi, 2x dan 2x² bukan suku sejenis karena pangkat variabel x-nya berbeda.",
+          "rubrik": [
+            {
+              "skor": 2,
+              "teks": "Kesimpulan tepat dan ditulis dalam kalimat lengkap sesuai konteks"
+            },
+            {
+              "skor": 1,
+              "teks": "Kesimpulan singkat tanpa penegasan alasan"
+            },
+            {
+              "skor": 0,
+              "teks": "Kesimpulan salah"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml2",
+      "nomor": 2,
+      "proses": "Formulating Situations Mathematically",
+      "prosesId": "Merumuskan situasi secara matematis",
+      "level": "C6 (mencipta)",
+      "sumber": "Bank Soal Kuis Utama Uraian Soal 12",
+      "kode": [
+        "EL01",
+        "K01"
+      ],
+      "stimulus": "Buatlah sebuah soal cerita sederhana yang dapat ditulis sebagai bentuk aljabar 3x + 5. Tuliskan bentuk aljabarnya dan jelaskan arti x!",
+      "langkah": [
+        {
+          "id": "ml2-1",
+          "judul": "Menetapkan arti x",
+          "perintah": "Tentukan dulu: x mewakili apa dalam ceritamu? Sebutkan satuannya.",
+          "tipe": "manual",
+          "maks": 2,
+          "hint": "x bisa mewakili harga satu barang (rupiah), umur (tahun), atau panjang (cm). Pilih salah satu.",
+          "explain": "Contoh: x = harga 1 buah pensil (dalam rupiah).",
+          "rubrik": [
+            {
+              "skor": 2,
+              "teks": "Variabel x didefinisikan jelas beserta satuan/konteksnya"
+            },
+            {
+              "skor": 1,
+              "teks": "Variabel x disebutkan tetapi definisi kurang jelas"
+            },
+            {
+              "skor": 0,
+              "teks": "Tidak ada atau salah"
+            }
+          ]
+        },
+        {
+          "id": "ml2-2",
+          "judul": "Merumuskan bagian 3x",
+          "perintah": "Tulis bagian cerita yang menghasilkan 3x.",
+          "tipe": "manual",
+          "maks": 3,
+          "hint": "3x berarti 3 kali nilai x. Misalnya membeli 3 barang yang harganya masing-masing x.",
+          "explain": "Budi membeli 3 buah pensil dengan harga masing-masing x rupiah, sehingga biayanya 3x.",
+          "rubrik": [
+            {
+              "skor": 3,
+              "teks": "Merumuskan hubungan perkalian 3 dengan x secara logis sesuai konteks"
+            },
+            {
+              "skor": 2,
+              "teks": "Memuat 3 benda/kali tetapi kaitan dengan x kurang eksplisit"
+            },
+            {
+              "skor": 1,
+              "teks": "Hanya menuliskan 3x tanpa narasi"
+            },
+            {
+              "skor": 0,
+              "teks": "Tidak ada atau salah"
+            }
+          ]
+        },
+        {
+          "id": "ml2-3",
+          "judul": "Merumuskan bagian + 5",
+          "perintah": "Tulis bagian cerita yang menghasilkan + 5. Satuannya harus sama dengan x.",
+          "tipe": "manual",
+          "maks": 3,
+          "hint": "+ 5 adalah tambahan tetap yang tidak bergantung pada x, misalnya biaya kantong plastik.",
+          "explain": "Budi juga membayar kantong plastik Rp5, sehingga totalnya bertambah 5.",
+          "rubrik": [
+            {
+              "skor": 3,
+              "teks": "Merumuskan tambahan tetap sebesar 5 secara logis dan konsisten satuan"
+            },
+            {
+              "skor": 2,
+              "teks": "Memuat tambahan 5 tetapi satuan/konteks kurang konsisten"
+            },
+            {
+              "skor": 1,
+              "teks": "Hanya menuliskan + 5 tanpa narasi"
+            },
+            {
+              "skor": 0,
+              "teks": "Tidak ada atau salah"
+            }
+          ]
+        },
+        {
+          "id": "ml2-4",
+          "judul": "Menyusun soal cerita utuh",
+          "perintah": "Gabungkan langkah 1–3 menjadi satu soal cerita utuh yang menghasilkan 3x + 5.",
+          "tipe": "manual",
+          "maks": 2,
+          "hint": "Tulis arti x, lalu cerita 3x, lalu tambahan 5. Tutup dengan kalimat \"Total ... adalah 3x + 5\".",
+          "explain": "\"Harga 1 pensil x rupiah. Budi membeli 3 pensil dan membayar kantong plastik Rp5. Total uang yang dikeluarkan Budi adalah 3x + 5 rupiah.\"",
+          "rubrik": [
+            {
+              "skor": 2,
+              "teks": "Soal cerita utuh, runtut, dan menghasilkan tepat bentuk 3x + 5"
+            },
+            {
+              "skor": 1,
+              "teks": "Soal cerita kurang lengkap namun mengarah ke 3x + 5"
+            },
+            {
+              "skor": 0,
+              "teks": "Salah"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml3",
+      "nomor": 3,
+      "proses": "Employing Mathematical Concepts, Facts, and Procedures",
+      "prosesId": "Menerapkan konsep, fakta, dan prosedur",
+      "level": "C3 (menerapkan)",
+      "sumber": "Bank Soal Kuis Utama Uraian Soal 9",
+      "kode": [
+        "IL02",
+        "GL01"
+      ],
+      "stimulus": "Sederhanakan bentuk aljabar berikut: 3(2y + 1) − 2(y − 4)",
+      "langkah": [
+        {
+          "id": "ml3-1",
+          "judul": "Menjabarkan suku pertama",
+          "perintah": "Jabarkan 3(2y + 1) dengan sifat distributif.",
+          "tipe": "ekspresi",
+          "sederhana": true,
+          "kunci": "6y + 3",
+          "contohFormat": "5a + 2",
+          "maks": 3,
+          "hint": "Kalikan 3 dengan 2y, lalu kalikan 3 dengan 1.",
+          "explain": "3(2y + 1) = (3 · 2y) + (3 · 1) = 6y + 3.",
+          "rubrik": [
+            {
+              "skor": 3,
+              "teks": "Penjabaran 3(2y + 1) = 6y + 3 benar dan runtut"
+            },
+            {
+              "skor": 2,
+              "teks": "Penjabaran benar tanpa menuliskan langkah perkalian"
+            },
+            {
+              "skor": 1,
+              "teks": "Salah mengalikan salah satu suku (misal 6y + 1)"
+            },
+            {
+              "skor": 0,
+              "teks": "Salah atau tidak ada"
+            }
+          ]
+        },
+        {
+          "id": "ml3-2",
+          "judul": "Menjabarkan suku kedua",
+          "perintah": "Jabarkan −2(y − 4). Hati-hati dengan tandanya.",
+          "tipe": "ekspresi",
+          "sederhana": true,
+          "kunci": "-2y + 8",
+          "contohFormat": "−3a + 6",
+          "maks": 3,
+          "hint": "Kalikan −2 dengan y, lalu −2 dengan −4. Ingat: negatif × negatif = positif.",
+          "explain": "−2(y − 4) = (−2 · y) + (−2 · (−4)) = −2y + 8.",
+          "rubrik": [
+            {
+              "skor": 3,
+              "teks": "Penjabaran −2y + 8 benar (negatif × negatif = positif)"
+            },
+            {
+              "skor": 2,
+              "teks": "Benar tanpa langkah antara"
+            },
+            {
+              "skor": 1,
+              "teks": "Keliru tanda pada konstanta (misal −2y − 8)"
+            },
+            {
+              "skor": 0,
+              "teks": "Salah atau tidak ada"
+            }
+          ]
+        },
+        {
+          "id": "ml3-3",
+          "judul": "Mengelompokkan suku sejenis",
+          "perintah": "Gabungkan hasil langkah 1 dan 2. Kelompokkan suku sejenis, lalu tulis hasil akhirnya.",
+          "tipe": "ekspresi",
+          "sederhana": true,
+          "kunci": "4y + 11",
+          "contohFormat": "5a + 2",
+          "maks": 2,
+          "hint": "Kelompokkan suku y bersama suku y, dan konstanta bersama konstanta.",
+          "explain": "(6y − 2y) + (3 + 8) = 4y + 11.",
+          "rubrik": [
+            {
+              "skor": 2,
+              "teks": "Pengelompokan dan hasil operasi suku sejenis tepat (4y + 11)"
+            },
+            {
+              "skor": 1,
+              "teks": "Pengelompokan benar tetapi salah hitung"
+            },
+            {
+              "skor": 0,
+              "teks": "Salah"
+            }
+          ]
+        },
+        {
+          "id": "ml3-4",
+          "judul": "Kesimpulan",
+          "perintah": "Tulis satu kalimat kesimpulan.",
+          "tipe": "manual",
+          "maks": 2,
+          "hint": "Mulai dengan \"Jadi, bentuk sederhana dari ... adalah ...\".",
+          "explain": "Jadi, bentuk sederhana dari 3(2y + 1) − 2(y − 4) adalah 4y + 11.",
+          "rubrik": [
+            {
+              "skor": 2,
+              "teks": "Kesimpulan lengkap dan hasil akhir tepat 4y + 11"
+            },
+            {
+              "skor": 1,
+              "teks": "Hasil akhir tanpa kalimat kesimpulan"
+            },
+            {
+              "skor": 0,
+              "teks": "Kesimpulan salah"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "ml4",
       "nomor": 4,
@@ -14,7 +374,10 @@
       "prosesId": "Menafsirkan, menerapkan, dan mengevaluasi hasil",
       "level": "C5 (mengevaluasi)",
       "sumber": "Latihan Bab 8 Uraian Soal 3",
-      "kode": ["K02", "GL01"],
+      "kode": [
+        "K02",
+        "GL01"
+      ],
       "stimulus": "Sebuah persegi memiliki panjang sisi (x + 2) cm. Jika x = 5, berapa cm kelilingnya?",
       "langkah": [
         {
@@ -28,9 +391,18 @@
           "hint": "Keliling persegi = 4 × sisi. Sisinya adalah (x + 2).",
           "explain": "K = 4s = 4(x + 2) = 4x + 8. Rumus umum ditulis dulu agar langkahmu jelas.",
           "rubrik": [
-            { "skor": 2, "teks": "Rumus K = 4(x + 2) atau 4x + 8 ditulis tepat" },
-            { "skor": 1, "teks": "Hanya menulis K = 4s tanpa bentuk aljabar" },
-            { "skor": 0, "teks": "Salah atau tidak ada" }
+            {
+              "skor": 2,
+              "teks": "Rumus K = 4(x + 2) atau 4x + 8 ditulis tepat"
+            },
+            {
+              "skor": 1,
+              "teks": "Hanya menulis K = 4s tanpa bentuk aljabar"
+            },
+            {
+              "skor": 0,
+              "teks": "Salah atau tidak ada"
+            }
           ]
         },
         {
@@ -40,16 +412,33 @@
           "tipe": "angka",
           "kunci": "28 cm",
           "nilai": 28,
-          "cek": { "ekspr": "4(x + 2)", "nilai": { "x": 5 } },
+          "cek": {
+            "ekspr": "4(x + 2)",
+            "nilai": {
+              "x": 5
+            }
+          },
           "contohFormat": "15",
           "maks": 3,
           "hint": "Hitung sisinya dulu: x + 2 dengan x = 5. Lalu kalikan 4.",
           "explain": "Sisi = 5 + 2 = 7 cm. Keliling = 4 × 7 = 28 cm. Atau: 4(5) + 8 = 28.",
           "rubrik": [
-            { "skor": 3, "teks": "Substitusi dan perhitungan runtut menghasilkan 28" },
-            { "skor": 2, "teks": "Hasil 28 benar tanpa langkah perhitungan jelas" },
-            { "skor": 1, "teks": "Substitusi benar tetapi salah hitung akhir" },
-            { "skor": 0, "teks": "Salah atau tidak ada" }
+            {
+              "skor": 3,
+              "teks": "Substitusi dan perhitungan runtut menghasilkan 28"
+            },
+            {
+              "skor": 2,
+              "teks": "Hasil 28 benar tanpa langkah perhitungan jelas"
+            },
+            {
+              "skor": 1,
+              "teks": "Substitusi benar tetapi salah hitung akhir"
+            },
+            {
+              "skor": 0,
+              "teks": "Salah atau tidak ada"
+            }
           ]
         },
         {
@@ -61,10 +450,22 @@
           "hint": "Panjang sisi harus lebih dari 0. Keliling harus sama dengan 4 kali sisi.",
           "explain": "Sisi = 7 cm (lebih dari 0, jadi wajar). Keliling = 28 cm, yaitu 4 kali sisinya. Jadi hasilnya masuk akal.",
           "rubrik": [
-            { "skor": 3, "teks": "Menafsirkan sisi 7 cm dan keliling 28 cm serta memeriksa kewajaran" },
-            { "skor": 2, "teks": "Menafsirkan hasil dengan satuan cm tanpa memeriksa kewajaran" },
-            { "skor": 1, "teks": "Hanya menyebut angka tanpa makna" },
-            { "skor": 0, "teks": "Tidak ada atau salah" }
+            {
+              "skor": 3,
+              "teks": "Menafsirkan sisi 7 cm dan keliling 28 cm serta memeriksa kewajaran"
+            },
+            {
+              "skor": 2,
+              "teks": "Menafsirkan hasil dengan satuan cm tanpa memeriksa kewajaran"
+            },
+            {
+              "skor": 1,
+              "teks": "Hanya menyebut angka tanpa makna"
+            },
+            {
+              "skor": 0,
+              "teks": "Tidak ada atau salah"
+            }
           ]
         },
         {
@@ -76,12 +477,39 @@
           "hint": "Mulai dengan \"Jadi, keliling persegi tersebut adalah ...\" dan jangan lupa satuan cm.",
           "explain": "Jadi, keliling persegi tersebut adalah 28 cm.",
           "rubrik": [
-            { "skor": 2, "teks": "Kesimpulan tepat lengkap dengan satuan cm" },
-            { "skor": 1, "teks": "Jawaban benar tanpa satuan atau tanpa kalimat kesimpulan" },
-            { "skor": 0, "teks": "Salah" }
+            {
+              "skor": 2,
+              "teks": "Kesimpulan tepat lengkap dengan satuan cm"
+            },
+            {
+              "skor": 1,
+              "teks": "Jawaban benar tanpa satuan atau tanpa kalimat kesimpulan"
+            },
+            {
+              "skor": 0,
+              "teks": "Salah"
+            }
           ]
         }
       ]
+    }
+  ],
+  "kategori": [
+    {
+      "min": 85,
+      "label": "Sangat baik"
+    },
+    {
+      "min": 70,
+      "label": "Baik"
+    },
+    {
+      "min": 55,
+      "label": "Cukup"
+    },
+    {
+      "min": 0,
+      "label": "Perlu bimbingan"
     }
   ]
 }

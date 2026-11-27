@@ -31,3 +31,44 @@ export function cekSoalLiterasi(soal) {
   }
   return salah
 }
+
+const ringkas = (s) => String(s ?? '').toLowerCase().replace(/[−–—]/g, '-').replace(/[\s.]/g, '')
+
+/**
+ * Audit konten bab 1–8: layar materi, contoh, soal latihan/kuis.
+ * Mengembalikan daftar pelanggaran (kosong = lolos). Dipakai `npm test` dan `npm run audit-clt`.
+ */
+export function auditKonten({ materi, contohSoal, soal }) {
+  const salah = []
+  for (const b of materi) {
+    for (const bag of b.bagian) {
+      const n = hitungKata(`${bag.judul} ${bag.isi.join(' ')}`)
+      if (n > MAKS_KATA) salah.push(`${b.id} › ${bag.judul}: ${n} kata per layar`)
+    }
+    b.contoh.forEach((c, i) => {
+      if (c.langkah.length > MAKS_LANGKAH) salah.push(`${b.id} › contoh ${i + 1}: ${c.langkah.length} langkah`)
+      const n = hitungKata(c.langkah.map((l) => `${l.teks} ${l.hasil ?? ''} ${l.alasan ?? ''}`).join(' '))
+      if (n > MAKS_KATA) salah.push(`${b.id} › contoh ${i + 1}: ${n} kata`)
+    })
+  }
+  for (const [babId, daftar] of Object.entries(contohSoal)) {
+    daftar.forEach((c, i) => {
+      if (c.langkah.length > MAKS_LANGKAH) salah.push(`contoh ${babId} no ${i + 1}: ${c.langkah.length} langkah`)
+      const n = hitungKata(c.langkah.map((l) => `${l.teks} ${l.alasan ?? ''}`).join(' '))
+      if (n > MAKS_KATA) salah.push(`contoh ${babId} no ${i + 1}: ${n} kata`)
+    })
+  }
+  for (const q of soal) {
+    if (!q.hint) salah.push(`${q.id}: tanpa petunjuk (hint)`)
+    if (!q.pembahasan) salah.push(`${q.id}: tanpa pembahasan (explain)`)
+    if (hitungKata(q.hint) > MAKS_KATA) salah.push(`${q.id}: petunjuk terlalu panjang`)
+    if (hitungKata(`${q.soal} ${(q.pilihan ?? []).join(' ')}`) > MAKS_KATA) salah.push(`${q.id}: soal terlalu panjang`)
+    const p = q.pembahasan
+    if (p && hitungKata([p.konsep, ...p.langkah, p.alasan].join(' ')) > MAKS_KATA) salah.push(`${q.id}: pembahasan terlalu panjang`)
+    if (p && p.langkah.length > MAKS_LANGKAH) salah.push(`${q.id}: pembahasan lebih dari ${MAKS_LANGKAH} langkah`)
+    // Petunjuk tidak boleh memuat jawaban akhir
+    const kunci = q.pilihan ? q.pilihan[q.jawaban] : q.tipe !== 'manual' ? q.kunci : null
+    if (kunci && ringkas(kunci).length >= 3 && ringkas(q.hint).includes(ringkas(kunci))) salah.push(`${q.id}: petunjuk membocorkan jawaban "${kunci}"`)
+  }
+  return salah
+}
