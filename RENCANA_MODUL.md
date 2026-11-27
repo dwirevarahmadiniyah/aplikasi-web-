@@ -1,6 +1,6 @@
 # Rencana Modul — DREAMIES MATH SQUAD (CLT + ADDIE)
 
-Status: **DISETUJUI 27-11-2026** · Tahap 1 dan Tahap 2 selesai · Disusun 27-11-2026
+Status: **DISETUJUI 27-11-2026** · Tahap 1–6 dan 8 selesai (Tahap 7 Netlify dilewati, memakai GitHub Pages) · Disusun 27-11-2026
 Sumber data: Kisi-kisi & Pedoman Penskoran, Soal Mathematical Literacy (revisi), Hasil Uji Coba & Skoring (21-11-2026).
 
 ## 1. Kode temuan (usulan, diturunkan dari "Hasil Uji Coba" bagian C)
