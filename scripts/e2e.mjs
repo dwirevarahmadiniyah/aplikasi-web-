@@ -345,6 +345,13 @@ try {
     expect(await page.getByText('Skor 0/3').isVisible(), 'skor 0')
   })
 
+  await test('Asisten Belajar: 6 tahap RMT tampil; tanpa server tidak error', async () => {
+    await go(page, 'literasi-ml1')
+    await page.getByRole('button', { name: 'Tanya Asisten Belajar' }).click()
+    expect((await page.locator('.asisten__tahap li').count()) === 6, '6 tahap RMT')
+    expect(await page.getByText('Asisten Belajar membutuhkan server').isVisible(), 'pesan butuh server')
+  })
+
   await test('Latihan: setiap soal punya tombol Minta Petunjuk', async () => {
     await go(page, 'latihan-bab4')
     expect((await page.locator('.btn-petunjuk').count()) === 6, '6 tombol petunjuk')

@@ -5,6 +5,8 @@
 //  2. Maks 6 langkah per contoh/soal
 //  3. Setiap soal/langkah punya petunjuk (hint) dan pembahasan (explain)
 // =====================================================================
+import { memuatJawaban } from './literasi.js'
+
 export const MAKS_KATA = 70
 export const MAKS_LANGKAH = 6
 
@@ -18,10 +20,13 @@ export function cekSoalLiterasi(soal) {
   for (const l of soal.langkah ?? []) {
     if (!l.hint) salah.push(`${l.id}: tanpa petunjuk (hint)`)
     if (!l.explain) salah.push(`${l.id}: tanpa pembahasan (explain)`)
+    if (!l.hint3) salah.push(`${l.id}: tanpa petunjuk tingkat 3 (hint3)`)
+    if (!l.contohSerupa) salah.push(`${l.id}: tanpa contoh soal serupa (contohSerupa)`)
+    for (const f of ['hint', 'hint3', 'contohSerupa', 'contohFormat']) if (l[f] && memuatJawaban(l[f], soal)) salah.push(`${l.id}.${f}: membocorkan jawaban`)
     // Satu layar = stimulus + judul + perintah langkah yang sedang dikerjakan
     const layar = hitungKata(`${soal.stimulus} ${l.judul} ${l.perintah}`)
     if (layar > MAKS_KATA) salah.push(`${l.id}: ${layar} kata di satu layar (maks ${MAKS_KATA})`)
-    for (const f of ['hint', 'explain']) {
+    for (const f of ['hint', 'hint3', 'contohSerupa', 'explain']) {
       const n = hitungKata(l[f])
       if (n > MAKS_KATA) salah.push(`${l.id}.${f}: ${n} kata (maks ${MAKS_KATA})`)
     }

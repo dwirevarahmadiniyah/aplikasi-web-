@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Brain, Lightbulb, CircleCheck, ArrowRight, RotateCcw, ClipboardCheck, ListChecks, Target } from 'lucide-react'
 import { PageHeader, EmptyState } from '../components/ui.jsx'
 import { StatusBadge } from '../components/Question.jsx'
+import Asisten from '../components/Asisten.jsx'
 import { useProgress } from '../ProgressContext.jsx'
 import { periksaLangkah, rekapSoal } from '../utils/literasi.js'
 import { navigate, toHref } from '../router.js'
@@ -186,6 +187,8 @@ export function LiterasiDetail({ id }) {
           )}
         </div>
       </section>
+
+      <Asisten key={l.id} langkah={l} jawaban={jawaban[l.id]} />
     </div>
   )
 }

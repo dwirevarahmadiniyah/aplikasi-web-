@@ -20,6 +20,7 @@ jelaskan dengan bahasa sederhana dan tulis perintah lengkap yang tinggal disalin
 | `npm run test:api` | pytest backend + mesin Python (kasus bersama yang sama) |
 | `npm run audit-clt` | Laporan aturan CLT untuk bab 1–8 (aturan yang sama juga tes wajib di `npm test`) |
 | `npm run check` | Semua tes + build + uji browser |
+| `npm run cek-ai` | Mengecek kunci Gemini di `apps/api/.env` (kunci tidak ditampilkan) |
 | Backend | `cd apps\api` lalu `.venv\Scripts\python -m uvicorn main:app --reload --port 8000` |
 
 Pertama kali menyiapkan backend: `cd apps\api`, `py -3 -m venv .venv`, `.venv\Scripts\python -m pip install -r requirements.txt`.
@@ -35,10 +36,15 @@ Pertama kali menyiapkan backend: `cd apps\api`, `py -3 -m venv .venv`, `.venv\Sc
 8. Dua mesin (Python dan JavaScript) harus identik; setiap perubahan diterapkan di keduanya dan ditambahkan ke `tests/fixtures/mesin-kasus.json`.
 9. Jangan mengarang data penelitian. Soal manual (penjelasan) tidak diberi skor otomatis palsu; diperiksa guru dengan rubrik.
 
-## Asisten Belajar AI (Tahap 4, belum dibuat)
+## Asisten Belajar AI (Tahap 4) — `apps/api/asisten.py`, `src/components/Asisten.jsx`, `content/rmt.json`
 Model RMT (Kinard & Kozulin): 6 tahap, satu langkah per giliran, petunjuk 3 tingkat, tidak pernah memberi jawaban akhir.
 Gemini lewat endpoint kompatibel OpenAI; kunci HANYA dari `apps/api/.env` (`GEMINI_API_KEY`), tidak pernah di frontend atau GitHub.
-Mesin memeriksa jawaban tiap langkah; AI hanya menyusun kalimat bimbingan. Balasan AI yang membocorkan jawaban dibuang. Kuota harian per siswa.
+Mesin memeriksa jawaban tiap langkah; AI hanya menyusun kalimat bimbingan. Balasan AI yang membocorkan jawaban dibuang
+(`memuat_jawaban` / `memuatJawaban`, kasus `bocor` di fixture). Kuota harian per siswa (`KUOTA_HARIAN`, siswa_id = kode acak perangkat).
+AI tidak pernah menerima kunci, nilai, pembahasan, atau rubrik. Tanpa kunci/AI gagal → teks bawaan (3 tingkat: tahap RMT, `hint`, `hint3`).
+Anti-pengulangan: riwayat percakapan dikirim (maks 20 pesan, AI menerima 8 terakhir), tingkat petunjuk naik otomatis tiap giliran,
+balasan yang sudah pernah diucapkan dibuang, `contohSerupa` per langkah, `diagnosis()` menunjuk bagian jawaban yang perlu dicek tanpa nilainya.
+Cek kunci: `npm run cek-ai`. Saat `npm run dev`, `/api` diteruskan ke port 8000 (vite.config.js); versi online butuh `VITE_API_URL`.
 
 ## Cara kerja
 - Satu tahap per pesan; setiap tahap: kode + tes yang 100% lolos (`npm run check`).

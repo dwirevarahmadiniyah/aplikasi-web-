@@ -8,12 +8,13 @@ from pathlib import Path
 import pytest
 
 from engine.aljabar import equivalent, evaluate, is_simplified, parse, try_parse
-from engine.literasi import periksa_langkah
+from engine.literasi import memuat_jawaban, periksa_langkah
 
 AKAR = Path(__file__).resolve().parents[3]
 KASUS = json.loads((AKAR / "tests" / "fixtures" / "mesin-kasus.json").read_text(encoding="utf-8"))
 M9 = json.loads((AKAR / "content" / "m9-literasi.json").read_text(encoding="utf-8"))
 LANGKAH = {l["id"]: l for s in M9["soal"] for l in s["langkah"]}
+SOAL = {s["id"]: s for s in M9["soal"]}
 
 
 @pytest.mark.parametrize("a,b,harapan", KASUS["setara"])
@@ -46,3 +47,8 @@ def test_parser_tidak_menjalankan_kode():
     # Tulisan berbahaya hanya dianggap tulisan, tidak pernah dijalankan
     for teks in ["__import__('os').system('dir')", "open('x')", "lambda: x; 1", "1;2", "exec('1')"]:
         assert try_parse(teks) is None
+
+
+@pytest.mark.parametrize("soal_id,teks,harapan", KASUS["bocor"])
+def test_penyaring_kebocoran_jawaban(soal_id, teks, harapan):
+    assert memuat_jawaban(teks, SOAL[soal_id]) is harapan

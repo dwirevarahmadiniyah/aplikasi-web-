@@ -44,3 +44,58 @@ def rekap_soal(soal: dict, hasil: dict) -> dict:
         "manualTerisi": manual_terisi,
         "maks": maks_otomatis + maks_manual,
     }
+
+
+# ------------------------------------------------------------------
+# Penyaring kebocoran jawaban (padanan memuatJawaban() di src/utils/literasi.js)
+# ------------------------------------------------------------------
+import re as _re
+
+from .aljabar import is_simplified as _is_simplified
+
+_TOKEN_MAT = _re.compile(r"^[0-9a-z().,²³^*/·×+\-−]+$")
+_KATA = _re.compile(r"^[a-z]{2,}[.,]?$")
+
+
+def _ringkas(s) -> str:
+    return _re.sub(r"\s+", "", _re.sub(r"[−–—]", "-", str(s if s is not None else "").lower()))
+
+
+def potongan_matematika(teks) -> list[str]:
+    hasil: list[str] = []
+    run: list[str] = []
+
+    def tutup():
+        if run:
+            c = _re.sub(r"^[.,]+|[.,]+$", "", " ".join(run))
+            if _re.search(r"[0-9]", c):
+                hasil.append(c)
+        run.clear()
+
+    for tok in _re.split(r"\s+", str(teks if teks is not None else "").lower()):
+        if tok and _TOKEN_MAT.match(tok) and not _KATA.match(tok):
+            run.append(tok)
+        else:
+            tutup()
+    tutup()
+    return hasil
+
+
+def memuat_jawaban(teks, soal: dict) -> bool:
+    otomatis = [l for l in soal["langkah"] if l["tipe"] != "manual"]
+    t = _ringkas(teks)
+    for l in otomatis:
+        k = _ringkas(l["kunci"])
+        if len(k) >= 3 and k in t:
+            return True
+    for c in potongan_matematika(teks):
+        p = try_parse(c)
+        if p is None:
+            continue
+        for l in otomatis:
+            if l["tipe"] == "angka":
+                if is_constant(p) and abs(constant_value(p) - l["nilai"]) < 1e-6:
+                    return True
+            elif equivalent(p, l["kunci"]) and _is_simplified(c):
+                return True
+    return False

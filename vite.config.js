@@ -40,4 +40,6 @@ export default defineConfig({
   // base relatif agar bisa di-hosting di subfolder (misalnya GitHub Pages)
   base: './',
   plugins: [react(), nanaServiceWorker()],
+  // Saat npm run dev: permintaan /api diteruskan ke server Python (apps/api) di port 8000
+  server: { proxy: { '/api': 'http://127.0.0.1:8000' } },
 })

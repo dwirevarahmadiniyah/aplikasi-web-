@@ -353,5 +353,72 @@
       "manual",
       null
     ]
+  ],
+  "bocor": [
+    [
+      "ml3",
+      "Jadi hasilnya 4y + 11.",
+      true
+    ],
+    [
+      "ml3",
+      "Hasil akhirnya adalah 11 + 4y",
+      true
+    ],
+    [
+      "ml3",
+      "Coba buka kurung 3(2y + 1) − 2(y − 4) satu per satu.",
+      false
+    ],
+    [
+      "ml3",
+      "Kalikan 3 dengan 2y, lalu kalikan 3 dengan 1.",
+      false
+    ],
+    [
+      "ml3",
+      "Suku pertama menjadi 6y + 3.",
+      true
+    ],
+    [
+      "ml3",
+      "Ingat: negatif × negatif = positif.",
+      false
+    ],
+    [
+      "ml4",
+      "Kelilingnya 28 cm.",
+      true
+    ],
+    [
+      "ml4",
+      "Kelilingnya 4 × 7.",
+      true
+    ],
+    [
+      "ml4",
+      "Rumusnya K = 4(x + 2).",
+      true
+    ],
+    [
+      "ml4",
+      "Rumusnya 4x + 8.",
+      true
+    ],
+    [
+      "ml4",
+      "Sisi = 5 + 2 = .... Lalu kalikan 4.",
+      false
+    ],
+    [
+      "ml4",
+      "Keliling persegi = 4 × sisi. Sisinya adalah (x + 2).",
+      false
+    ],
+    [
+      "ml1",
+      "Pangkat x pada 2x adalah 1, pada 2x² adalah 2.",
+      false
+    ]
   ]
 }

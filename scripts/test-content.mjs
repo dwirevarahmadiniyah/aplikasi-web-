@@ -10,7 +10,7 @@ import { buddies } from '../src/data/buddies.js'
 import { parse, tryParse, equivalent, isSimplified } from '../src/utils/algebra.js'
 import { gradePG, gradeUraian, summarize } from '../src/utils/grading.js'
 import { shuffle, shuffleOptions, buildQuiz } from '../src/utils/quiz.js'
-import { periksaLangkah, rekapSoal } from '../src/utils/literasi.js'
+import { periksaLangkah, rekapSoal, memuatJawaban } from '../src/utils/literasi.js'
 import { cekSoalLiterasi, auditKonten } from '../src/utils/clt.js'
 import fs from 'node:fs'
 
@@ -294,6 +294,10 @@ test('kesetaraan bentuk aljabar', () => kasus.setara.forEach(([a, b, e]) => asse
 test('bentuk paling sederhana', () => kasus.sederhana.forEach(([a, e]) => assert.equal(isSimplified(a), e, a)))
 test('tulisan tidak sah ditolak parser (tanpa eval)', () => kasus.gagal.forEach((a) => assert.equal(tryParse(a), null, a)))
 test('substitusi nilai', () => kasus.nilai.forEach(([a, v, e]) => assert.equal(parse(a).evaluate(v), e, a)))
+test('penyaring kebocoran jawaban', () => {
+  const soalById = Object.fromEntries(m9.soal.map((x) => [x.id, x]))
+  kasus.bocor.forEach(([id, t, e]) => assert.equal(memuatJawaban(t, soalById[id]), e, `${id} "${t}"`))
+})
 test('pemeriksaan langkah M9', () =>
   kasus.langkah.forEach(([id, j, st, sk]) => {
     const r = periksaLangkah(langkahById[id], j)

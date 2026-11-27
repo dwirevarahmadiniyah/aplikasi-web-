@@ -12,6 +12,7 @@ Website pembelajaran **Bentuk Aljabar** untuk siswa SMP kelas VII–VIII, diranc
 - **Hasil belajar dan progres**: materi selesai, nilai latihan, dan riwayat kuis, tersimpan di localStorage.
 - **Refresh me-reset** kuis atau latihan yang sedang berjalan, tanpa menghapus data siswa maupun nilai yang sudah tersimpan.
 - **Literasi Matematika (M9)**: soal Mathematical Literacy dikerjakan langkah demi langkah, dengan petunjuk dan skor sesuai pedoman penskoran.
+- **Asisten Belajar AI (model RMT)**: 6 tahap berpikir, petunjuk 3 tingkat, tidak pernah memberi jawaban akhir. Benar/salah tetap diperiksa mesin. Memakai Gemini (kunci diisi sendiri di `apps/api/.env`); tanpa kunci tetap bekerja dengan petunjuk bawaan.
 - 7 karakter chibi orisinal: Eong, Jjun, Jjed, Jjopo, Kkyuping, Lemyo, dan Bamjji.
 
 ## ▶️ Cara Menjalankan (Windows + VS Code)
@@ -37,6 +38,7 @@ Tekan `Ctrl + C` untuk berhenti.
 | `npm run check` | Menjalankan ketiganya sekaligus |
 | `npm run preview` | Mencoba hasil build (PWA & offline aktif) |
 | `npm run icons` | Membuat ulang ikon aplikasi |
+| `npm run cek-ai` | Mengecek kunci Gemini di `apps/api/.env` |
 
 ## 📱 Mencoba di HP
 - **Satu Wi-Fi dengan laptop:** jalankan `npm run dev`, lalu buka alamat **Network:** yang muncul di terminal.

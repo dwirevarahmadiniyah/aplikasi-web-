@@ -1,0 +1,46 @@
+{
+  "sumber": "Operasionalisasi model Rigorous Mathematical Thinking (Kinard & Kozulin) menjadi 6 tahap bimbingan untuk Asisten Belajar. Nama tahap dapat disesuaikan dengan referensi dosen.",
+  "tingkatPetunjuk": [
+    "Tingkat 1: pertanyaan pemicu sesuai tahap RMT",
+    "Tingkat 2: petunjuk langkah (hint)",
+    "Tingkat 3: kerangka jawaban bertitik-titik (hint3) dan contoh soal serupa dengan angka berbeda (contohSerupa), tanpa jawaban akhir"
+  ],
+  "tahap": [
+    {
+      "id": 1,
+      "nama": "Memahami masalah",
+      "tujuan": "Siswa menyebutkan apa yang diketahui dan apa yang ditanyakan.",
+      "bawaan": "Coba baca soalnya lagi. Apa yang diketahui, dan apa yang ditanyakan?"
+    },
+    {
+      "id": 2,
+      "nama": "Mengenali konsep",
+      "tujuan": "Siswa menyebutkan konsep atau alat matematika yang cocok.",
+      "bawaan": "Konsep apa yang cocok untuk langkah ini? Misalnya suku sejenis, sifat distributif, atau rumus keliling."
+    },
+    {
+      "id": 3,
+      "nama": "Merencanakan",
+      "tujuan": "Siswa menyusun urutan langkah penyelesaian.",
+      "bawaan": "Apa yang akan kamu kerjakan lebih dulu? Tulis rencanamu dalam satu kalimat."
+    },
+    {
+      "id": 4,
+      "nama": "Melaksanakan",
+      "tujuan": "Siswa mengerjakan satu langkah; mesin memeriksa hasilnya.",
+      "bawaan": "Kerjakan satu langkah saja, lalu tulis hasilnya di kotak jawaban."
+    },
+    {
+      "id": 5,
+      "nama": "Memeriksa",
+      "tujuan": "Siswa memeriksa kewajaran hasil, tanda, dan satuan.",
+      "bawaan": "Periksa lagi: apakah hasilmu masuk akal? Cek tanda dan satuannya."
+    },
+    {
+      "id": 6,
+      "nama": "Merefleksi",
+      "tujuan": "Siswa menulis kesimpulan dan apa yang dipelajari.",
+      "bawaan": "Tulis kesimpulanmu dalam satu kalimat. Apa yang kamu pelajari dari langkah ini?"
+    }
+  ]
+}

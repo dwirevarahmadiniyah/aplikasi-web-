@@ -48,3 +48,56 @@ export function rekapSoal(soal, hasil) {
   }
   return { otomatis, maksOtomatis, maksManual, manualTerisi, maks: maksOtomatis + maksManual }
 }
+
+/* ------------------------------------------------------------------
+ * Penyaring kebocoran jawaban (dipakai untuk petunjuk dan balasan AI).
+ * PADANAN PYTHON: memuat_jawaban() di apps/api/engine/literasi.py.
+ * Teks dianggap membocorkan jawaban jika:
+ *  - memuat tulisan kunci salah satu langkah otomatis soal itu, atau
+ *  - memuat potongan matematika yang SETARA dengan kunci dan sudah
+ *    paling sederhana (mis. "11 + 4y" untuk kunci 4y + 11), atau
+ *  - memuat bilangan/hitungan yang bernilai sama dengan jawaban angka.
+ * ------------------------------------------------------------------ */
+const ringkas = (s) => String(s ?? '').toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '')
+const TOKEN_MAT = /^[0-9a-z().,²³^*/·×+\-−]+$/
+const KATA = /^[a-z]{2,}[.,]?$/
+
+export function potonganMatematika(teks) {
+  const hasil = []
+  let run = []
+  const tutup = () => {
+    if (run.length) {
+      const c = run.join(' ').replace(/^[.,]+|[.,]+$/g, '')
+      if (/[0-9]/.test(c)) hasil.push(c)
+    }
+    run = []
+  }
+  for (const tok of String(teks ?? '').toLowerCase().split(/\s+/)) {
+    if (tok && TOKEN_MAT.test(tok) && !KATA.test(tok)) run.push(tok)
+    else tutup()
+  }
+  tutup()
+  return hasil
+}
+
+export function memuatJawaban(teks, soal) {
+  const otomatis = soal.langkah.filter((l) => l.tipe !== 'manual')
+  const t = ringkas(teks)
+  for (const l of otomatis) {
+    const k = ringkas(l.kunci)
+    if (k.length >= 3 && t.includes(k)) return true
+  }
+  for (const c of potonganMatematika(teks)) {
+    const p = tryParse(c)
+    if (!p) continue
+    for (const l of otomatis) {
+      if (l.tipe === 'angka') {
+        if (p.isConstant() && Math.abs(p.constantValue() - l.nilai) < 1e-6) return true
+      } else {
+        const k = tryParse(l.kunci)
+        if (k && p.equals(k) && isSimplified(c)) return true
+      }
+    }
+  }
+  return false
+}

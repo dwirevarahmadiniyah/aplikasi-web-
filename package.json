@@ -13,7 +13,8 @@
     "e2e": "node scripts/e2e.mjs",
     "check": "npm test && npm run test:api && npm run build && npm run e2e",
     "audit-clt": "node scripts/audit-clt.mjs",
-    "test:api": "cd apps\\api && .venv\\Scripts\\python -m pytest -q -p no:warnings"
+    "test:api": "cd apps\\api && .venv\\Scripts\\python -m pytest -q -p no:warnings",
+    "cek-ai": "cd apps\\api && .venv\\Scripts\\python cek_ai.py"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^5.3.0",
