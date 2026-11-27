@@ -51,7 +51,11 @@ const server = await preview({ preview: { port: PORT, strictPort: true }, logLev
 const browser = await launch()
 
 function watch(page) {
-  page.on('console', (m) => m.type() === 'error' && consoleErrors.push(`${page.url()} → ${m.text()}`))
+  page.on('console', (m) => {
+    // Error jaringan dari koneksi Supabase yang SENGAJA diputus dalam uji asisten tidak dihitung
+    if (m.type() !== 'error' || m.text().includes('net::ERR_FAILED')) return
+    consoleErrors.push(`${page.url()} → ${m.text()}`)
+  })
   page.on('pageerror', (e) => consoleErrors.push(`${page.url()} → ${e.message}`))
 }
 const progress = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || 'null'), KEY)
@@ -346,17 +350,19 @@ try {
   })
 
   await test('Asisten Belajar tanpa server (versi statis): membimbing, tidak mengulang, menunjuk bagian salah', async () => {
+    // Server Supabase sengaja diputus: aplikasi harus otomatis memakai petunjuk bawaan (tanpa memakai kuota Gemini)
+    await page.route('**/functions/v1/asisten', (r) => r.abort())
     await go(page, 'literasi') // pindah halaman dulu agar Soal 3 dimuat ulang dalam keadaan bersih
     await go(page, 'literasi-ml3')
     await page.getByRole('button', { name: 'Tanya Asisten Belajar' }).click()
     expect((await page.locator('.asisten__tahap li').count()) === 6, '6 tahap RMT')
-    expect(await page.getByText('Mode petunjuk bawaan').isVisible(), 'mode tanpa AI')
     const bubble = page.locator('.asisten__bubble--asisten')
     for (const q of ['Aku bingung mulai dari mana', 'Apa arti istilah di soal ini?', 'Beri contoh soal lain']) {
       const n = await bubble.count()
       await page.getByRole('button', { name: q }).click()
       await page.waitForFunction((x) => document.querySelectorAll('.asisten__bubble--asisten').length > x, n)
     }
+    expect(await page.getByText('Mode petunjuk bawaan').isVisible(), 'pindah ke mode tanpa AI')
     const teks = await bubble.allInnerTexts()
     expect(new Set(teks).size === teks.length, 'tidak ada balasan yang sama')
     expect(teks[2].includes('Contoh lain'), 'contoh soal serupa diberikan')
@@ -366,6 +372,25 @@ try {
     const akhir = (await bubble.allInnerTexts()).at(-1)
     expect(akhir.includes('Bagian yang perlu dicek: angka tanpa huruf'), 'menunjuk bagian yang salah')
     expect(!akhir.includes('6y + 3'), 'tidak membocorkan jawaban')
+    await page.unroute('**/functions/v1/asisten')
+  })
+
+  await test('Asisten Belajar online: memakai server Supabase (balasan server tiruan, tanpa kuota Gemini)', async () => {
+    let terkirim = null
+    await page.route('**/functions/v1/asisten', async (r) => {
+      terkirim = JSON.parse(r.request().postData())
+      await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ balasan: 'Suku mana yang memuat y?', sumber: 'ai', disaring: false, status: null, tahap: 1, tahap_nama: 'Memahami masalah', tahap_berikut: 2, tingkat: 1, sisa_kuota: 29 }) })
+    })
+    await go(page, 'literasi')
+    await go(page, 'literasi-ml3')
+    await page.getByRole('button', { name: 'Tanya Asisten Belajar' }).click()
+    await page.getByRole('button', { name: 'Aku bingung mulai dari mana' }).click()
+    await page.waitForSelector('.asisten__bubble--asisten')
+    expect((await page.locator('.asisten__bubble--asisten').innerText()).includes('Suku mana yang memuat y?'), 'balasan server tampil')
+    expect(!(await page.getByText('Mode petunjuk bawaan').isVisible()), 'bukan mode tanpa AI')
+    expect(terkirim && terkirim.langkah_id === 'ml3-1' && /^[A-Za-z0-9-]{8,64}$/.test(terkirim.siswa_id), 'permintaan sah')
+    expect(!JSON.stringify(terkirim).includes('Siti'), 'nama siswa tidak dikirim')
+    await page.unroute('**/functions/v1/asisten')
   })
 
   await test('Latihan: setiap soal punya tombol Minta Petunjuk', async () => {

@@ -253,3 +253,9 @@ def test_asisten_tanpa_ai_sama_dengan_kasus_bersama(sk):
         riwayat.append({"peran": "asisten", "teks": j["balasan"]})
         tahap, tingkat = j["tahap_berikut"], j["tingkat"]
 
+
+@pytest.mark.parametrize("k", KASUS_ASISTEN["pesan_ai"], ids=lambda k: k["langkah_id"])
+def test_pesan_ai_sama_dengan_kasus_bersama(k):
+    l, soal = main.LANGKAH[k["langkah_id"]], main.SOAL_DARI_LANGKAH[k["langkah_id"]]
+    assert asisten.susun_pesan(soal, l, k["tahap"], k["tingkat"], k["status"], k["pesan"], k["riwayat"], k["diag"]) == k["harapan"]
+

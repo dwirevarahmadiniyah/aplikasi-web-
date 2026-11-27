@@ -11,9 +11,11 @@ import { buddies } from '../data/buddies.js'
 import rmt from '../../content/rmt.json'
 import { jawabLokal } from '../utils/asisten.js'
 
-// Saat `npm run dev`, alamat /api diteruskan ke server Python (lihat vite.config.js).
-// Versi online butuh VITE_API_URL (diatur pada tahap online).
-export const API_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? '' : null)
+// Alamat server Asisten:
+//  - npm run dev  -> /api/asisten diteruskan ke server Python di laptop (vite.config.js)
+//  - versi online -> VITE_ASISTEN_URL = alamat Supabase Edge Function (file .env.production)
+//  - tidak ada    -> petunjuk bawaan tanpa server (src/utils/asisten.js)
+export const ASISTEN_URL = import.meta.env.VITE_ASISTEN_URL || (import.meta.env.DEV ? '/api/asisten' : null)
 
 // Pertanyaan cepat agar siswa tidak perlu mengetik
 const PERTANYAAN_CEPAT = ['Aku bingung mulai dari mana', 'Apa arti istilah di soal ini?', 'Beri contoh soal lain', 'Cek jawabanku di kotak']
@@ -41,7 +43,7 @@ export default function Asisten({ langkah, jawaban }) {
   const [diperiksa, setDiperiksa] = useState('') // jawaban terakhir yang sudah diperiksa mesin
   const [sibuk, setSibuk] = useState(false)
   const [galat, setGalat] = useState('')
-  const [mode, setMode] = useState(API_URL === null ? 'lokal' : 'server') // 'server' = dengan AI bila tersedia
+  const [mode, setMode] = useState(ASISTEN_URL === null ? 'lokal' : 'server') // 'server' = dengan AI bila tersedia
   const buddy = buddies[2]
 
   if (!buka) {
@@ -68,7 +70,7 @@ export default function Asisten({ langkah, jawaban }) {
       } else {
         let r
         try {
-          r = await fetch(`${API_URL}/api/asisten`, {
+          r = await fetch(ASISTEN_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ siswa_id: idPerangkat(), langkah_id: langkah.id, tahap, tingkat: tingkatDiminta, pesan: teks, jawaban: jawabanBaru, riwayat }),

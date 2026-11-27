@@ -35,10 +35,33 @@ def jalankan(langkah_id, giliran):
     return {"langkah_id": langkah_id, "giliran": hasil}
 
 
+RIWAYAT_CONTOH = [{"peran": "siswa", "teks": "apa itu suku sejenis?"}, {"peran": "asisten", "teks": "Suku sejenis punya variabel dan pangkat yang sama."}]
+PESAN_AI = [
+    # (langkah_id, tahap, tingkat, status, pesan, riwayat, jawaban untuk diagnosis)
+    ("ml3-1", 1, 1, None, "aku bingung", [], ""),
+    ("ml3-1", 4, 3, "salah", "ini benar?", RIWAYAT_CONTOH, "6y + 1"),
+    ("ml4-2", 2, 2, None, "", RIWAYAT_CONTOH * 5, ""),
+    ("ml2-1", 5, 1, "manual", "sudah", [], ""),
+]
+
+
+def kasus_pesan_ai():
+    hasil = []
+    for lid, tahap, tingkat, status, pesan, riwayat, jawaban in PESAN_AI:
+        l, soal = LANGKAH[lid], SOAL_DARI_LANGKAH[lid]
+        diag = asisten.diagnosis(l, jawaban) if status == "salah" else ""
+        hasil.append({
+            "langkah_id": lid, "tahap": tahap, "tingkat": tingkat, "status": status, "pesan": pesan, "riwayat": riwayat, "diag": diag,
+            "harapan": asisten.susun_pesan(soal, l, tahap, tingkat, status, pesan, riwayat, diag),
+        })
+    return hasil
+
+
 if __name__ == "__main__":
     data = {
         "keterangan": "Dibuat oleh apps/api/buat_kasus_asisten.py. Mesin JS dan Python harus memberi balasan yang sama persis.",
         "skenario": [jalankan(l, g) for l, g in SKENARIO],
+        "pesan_ai": kasus_pesan_ai(),
     }
     tujuan = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "asisten-kasus.json"
     tujuan.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

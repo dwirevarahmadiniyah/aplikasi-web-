@@ -12,8 +12,10 @@ import { gradePG, gradeUraian, summarize } from '../src/utils/grading.js'
 import { shuffle, shuffleOptions, buildQuiz } from '../src/utils/quiz.js'
 import { periksaLangkah, rekapSoal, memuatJawaban } from '../src/utils/literasi.js'
 import { cekSoalLiterasi, auditKonten } from '../src/utils/clt.js'
-import { jawabLokal } from '../src/utils/asisten.js'
+import { jawabLokal, jawab as jawabAI, susunPesan, rapikanBalasan, buatPanggilGemini } from '../src/utils/asisten.js'
 import { buatKasus } from './kasus-uraian.mjs'
+import { FILE_SALINAN, asli, tujuan } from './salin-supabase.mjs'
+import { buatHandler, validasi } from '../supabase/functions/asisten/handler.js'
 import fs from 'node:fs'
 
 const bacaJSON = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf8'))
@@ -314,6 +316,17 @@ test('asisten tanpa server: balasan sama persis dengan Python (tests/fixtures/as
     }
   }
 })
+test('pesan untuk AI sama persis dengan Python (tanpa kunci, nilai, pembahasan, rubrik)', () => {
+  const soalDariLangkah = Object.fromEntries(m9.soal.flatMap((x) => x.langkah.map((l) => [l.id, x])))
+  for (const k of kasusAsisten.pesan_ai) {
+    const l = langkahById[k.langkah_id]
+    const pesan = susunPesan(soalDariLangkah[k.langkah_id], l, k.tahap, k.tingkat, k.status, k.pesan, k.riwayat, k.diag)
+    assert.deepEqual(pesan, k.harapan, k.langkah_id)
+    const teks = JSON.stringify(pesan)
+    assert.ok(!teks.includes(l.explain), `${l.id}: pembahasan terkirim ke AI`)
+    if (l.kunci) assert.ok(!teks.includes(`"${l.kunci}"`), `${l.id}: kunci terkirim ke AI`)
+  }
+})
 test('asisten tanpa server: tidak pernah membocorkan jawaban', () => {
   const soalDariLangkah = Object.fromEntries(m9.soal.flatMap((x) => x.langkah.map((l) => [l.id, x])))
   for (const sk of kasusAsisten.skenario)
@@ -328,6 +341,116 @@ test('pemeriksaan langkah M9', () =>
     const r = periksaLangkah(langkahById[id], j)
     assert.deepEqual([r.status, r.skor], [st, sk], `${id} "${j}"`)
   }))
+
+console.log('\n🤖 Asisten dengan AI (versi JavaScript untuk Supabase)')
+{
+  const soal3 = m9.soal.find((x) => x.id === 'ml3')
+  const l33 = langkahById['ml3-3']
+  const aiTiruan = (teks) => async () => teks
+  const tungguSemua = []
+  const ujiAsync = (nama, fn) => tungguSemua.push(fn().then(() => { passed++; console.log('  ✔', nama) }, (e) => { failed++; console.error('  ✘', nama, '\n     ', e.message) }))
+  ujiAsync('balasan AI yang aman dipakai', async () => {
+    const j = await jawabAI({ soal: soal3, langkah: l33, pesan: 'mulai dari mana?', panggilAI: aiTiruan('Suku mana saja yang memuat y?') })
+    assert.equal(j.sumber, 'ai')
+  })
+  ujiAsync('balasan AI yang membocorkan jawaban dibuang', async () => {
+    const j = await jawabAI({ soal: soal3, langkah: l33, panggilAI: aiTiruan('Jawabannya 11 + 4y ya!') })
+    assert.ok(j.sumber === 'bawaan' && j.disaring && !j.balasan.includes('11 + 4y'))
+  })
+  ujiAsync('balasan AI yang mengulang dibuang', async () => {
+    const riwayat = [{ peran: 'siswa', teks: 'bingung' }, { peran: 'asisten', teks: 'Coba kelompokkan suku y dulu.' }]
+    const j = await jawabAI({ soal: soal3, langkah: l33, riwayat, panggilAI: aiTiruan('Coba kelompokkan suku y dulu.') })
+    assert.ok(j.sumber === 'bawaan' && j.balasan !== 'Coba kelompokkan suku y dulu.')
+  })
+  ujiAsync('AI gagal tetap ada balasan bawaan', async () => {
+    const j = await jawabAI({ soal: soal3, langkah: l33, panggilAI: async () => { throw new Error('putus') } })
+    assert.ok(j.sumber === 'bawaan' && j.balasan)
+  })
+  ujiAsync('model Gemini sibuk: pindah ke model berikutnya', async () => {
+    const dicoba = []
+    const fetchFn = async (url, opsi) => {
+      dicoba.push(JSON.parse(opsi.body).model)
+      return dicoba.length === 1 ? { status: 503, ok: false } : { status: 200, ok: true, json: async () => ({ choices: [{ message: { content: 'Apa yang **ditanyakan** $x$?' } }] }) }
+    }
+    const teks = await buatPanggilGemini({ kunci: 'uji', fetchFn })([])
+    assert.equal(teks, 'Apa yang ditanyakan x?')
+    assert.equal(dicoba.length, 2)
+  })
+  test('format LaTeX dibuang dari balasan AI', () => assert.equal(rapikanBalasan('Hitung $3 \times 2y$\n\n**ya**'), 'Hitung 3 × 2y ya'))
+  await Promise.all(tungguSemua)
+}
+
+console.log('\n☁️  Supabase Edge Function "asisten"')
+test('salinan mesin di supabase/functions/_shared identik dengan aslinya (npm run salin-supabase)', () => {
+  for (const f of FILE_SALINAN) assert.equal(fs.readFileSync(tujuan(f), 'utf8'), fs.readFileSync(asli(f), 'utf8'), `${f} berbeda: jalankan "npm run salin-supabase"`)
+})
+test('migrasi database: RLS aktif, tabel tertutup untuk publik, tanpa kolom data pribadi', () => {
+  const sql = fs.readFileSync(new URL('../supabase/migrations/20261127000000_kuota_asisten.sql', import.meta.url), 'utf8')
+  assert.match(sql, /enable row level security/)
+  assert.match(sql, /revoke all on table public\.kuota_asisten from anon, authenticated/)
+  assert.match(sql, /grant execute on function public\.pakai_kuota\(text, integer, integer\) to service_role/)
+  assert.ok(!/\b(nama|email|telepon|hp|tanggal_lahir)\b\s+text/i.test(sql), 'ada kolom data pribadi')
+})
+test('Edge Function: tidak ada kunci API tertulis di kode', () => {
+  for (const f of ['../supabase/functions/asisten/index.ts', '../supabase/functions/asisten/handler.js']) {
+    const kode = fs.readFileSync(new URL(f, import.meta.url), 'utf8')
+    assert.ok(!/AIza[0-9A-Za-z_-]{20,}|sbp_[0-9a-f]{20,}/.test(kode), `${f} memuat kunci`)
+  }
+})
+test('Edge Function: validasi masukan sama dengan backend Python', () => {
+  const dasar = { siswa_id: 'siswa-uji-0001', langkah_id: 'ml3-3' }
+  assert.ok(validasi(dasar).ok)
+  for (const buruk of [{ siswa_id: 'nama saya' }, { tahap: 7 }, { tingkat: 0 }, { pesan: 'x'.repeat(301) }, { riwayat: Array(21).fill({ peran: 'siswa', teks: 'a' }) }, { riwayat: [{ peran: 'guru', teks: 'a' }] }])
+    assert.ok(!validasi({ ...dasar, ...buruk }).ok, JSON.stringify(buruk).slice(0, 40))
+})
+{
+  const ASAL = 'https://dwirevarahmadiniyah.github.io'
+  const minta = (isi, asal = ASAL, method = 'POST') =>
+    new Request('https://contoh.supabase.co/functions/v1/asisten', { method, headers: { origin: asal, 'content-type': 'application/json' }, body: method === 'POST' ? JSON.stringify(isi) : undefined })
+  const gemini = (teks) => async () => ({ status: 200, ok: true, json: async () => ({ choices: [{ message: { content: teks } }] }) })
+  const kuotaMem = () => { const n = {}; return async (id, batas) => { n[id] = (n[id] ?? 0) + 1; return n[id] > batas ? -1 : batas - n[id] } }
+  const env = { GEMINI_API_KEY: 'kunci-uji-rahasia', ALLOWED_ORIGINS: ASAL, KUOTA_HARIAN: '2', KUOTA_GLOBAL: '100' }
+  const tunggu = []
+  const ujiAsync = (nama, fn) => tunggu.push(fn().then(() => { passed++; console.log('  ✔', nama) }, (e) => { failed++; console.error('  ✘', nama, '\n     ', e.message) }))
+  const isi = { siswa_id: 'siswa-uji-0001', langkah_id: 'ml3-3', pesan: 'bingung' }
+  ujiAsync('Edge Function: membimbing dengan Gemini, kunci tidak pernah dikirim balik', async () => {
+    const r = await buatHandler({ env, pakaiKuota: kuotaMem(), fetchFn: gemini('Suku mana yang memuat y?') })(minta(isi))
+    const teks = await r.text()
+    assert.equal(r.status, 200)
+    assert.equal(JSON.parse(teks).sumber, 'ai')
+    assert.equal(r.headers.get('access-control-allow-origin'), ASAL)
+    assert.ok(!teks.includes('kunci-uji-rahasia'))
+  })
+  ujiAsync('Edge Function: balasan Gemini yang bocor dibuang', async () => {
+    const r = await buatHandler({ env, pakaiKuota: kuotaMem(), fetchFn: gemini('Jawabannya 4y + 11') })(minta(isi))
+    const j = await r.json()
+    assert.ok(j.sumber === 'bawaan' && j.disaring)
+  })
+  ujiAsync('Edge Function: kuota harian habis → 429', async () => {
+    const h = buatHandler({ env, pakaiKuota: kuotaMem(), fetchFn: gemini('Apa yang ditanyakan?') })
+    assert.equal((await h(minta(isi))).status, 200)
+    assert.equal((await h(minta(isi))).status, 200)
+    assert.equal((await h(minta(isi))).status, 429)
+  })
+  ujiAsync('Edge Function: website lain ditolak (403), GET tidak membocorkan kunci', async () => {
+    const h = buatHandler({ env, pakaiKuota: kuotaMem() })
+    assert.equal((await h(minta(isi, 'https://situs-lain.com'))).status, 403)
+    const g = await h(minta(null, ASAL, 'GET'))
+    assert.deepEqual(await g.json(), { status: 'ok', ai_siap: true })
+  })
+  ujiAsync('Edge Function: database bermasalah → tetap membimbing tanpa AI', async () => {
+    let dipanggil = false
+    const h = buatHandler({ env, pakaiKuota: async () => { throw new Error('db') }, fetchFn: async () => { dipanggil = true } })
+    const j = await (await h(minta(isi))).json()
+    assert.ok(j.sumber === 'bawaan' && !dipanggil)
+  })
+  ujiAsync('Edge Function: langkah tidak dikenal → 404, masukan buruk → 422', async () => {
+    const h = buatHandler({ env, pakaiKuota: kuotaMem() })
+    assert.equal((await h(minta({ ...isi, langkah_id: 'zzz' }))).status, 404)
+    assert.equal((await h(minta({ ...isi, tahap: 9 }))).status, 422)
+  })
+  await Promise.all(tunggu)
+}
 
 console.log('\n🧸 Karakter')
 test('ada 7 karakter chibi', () => assert.equal(buddies.length, 7))

@@ -46,7 +46,14 @@ Mesin memeriksa jawaban tiap langkah; AI hanya menyusun kalimat bimbingan. Balas
 AI tidak pernah menerima kunci, nilai, pembahasan, atau rubrik. Tanpa kunci/AI gagal → teks bawaan (3 tingkat: tahap RMT, `hint`, `hint3`).
 Anti-pengulangan: riwayat percakapan dikirim (maks 20 pesan, AI menerima 8 terakhir), tingkat petunjuk naik otomatis tiap giliran,
 balasan yang sudah pernah diucapkan dibuang, `contohSerupa` per langkah, `diagnosis()` menunjuk bagian jawaban yang perlu dicek tanpa nilainya.
-Cek kunci: `npm run cek-ai`. Saat `npm run dev`, `/api` diteruskan ke port 8000 (vite.config.js); versi online butuh `VITE_API_URL`.
+Cek kunci: `npm run cek-ai`. Saat `npm run dev`, `/api` diteruskan ke port 8000 (vite.config.js); versi online memakai `VITE_ASISTEN_URL` dari `.env.production` (Supabase Edge Function).
+
+## Supabase (Tahap 6) — `supabase/`, panduan di `PANDUAN-SUPABASE.md`
+- `functions/asisten/index.ts` (Deno) menyambungkan `handler.js` (logika, diuji Node) ke Secrets dan database.
+- `functions/_shared/` = SALINAN mesin JS + content (`npm run salin-supabase`; `npm test` gagal jika berbeda).
+- `migrations/…_kuota_asisten.sql`: tabel `kuota_asisten` (RLS aktif tanpa policy, revoke anon/authenticated), fungsi `pakai_kuota()` hanya untuk service_role.
+- Secrets: `GEMINI_API_KEY`, `ALLOWED_ORIGINS`, `KUOTA_HARIAN`, `KUOTA_GLOBAL`. Deploy: `npx supabase functions deploy asisten --no-verify-jwt --use-api`.
+- Frontend online membaca `VITE_ASISTEN_URL` (file `.env.production`); tanpa itu → petunjuk bawaan.
 
 ## Cara kerja
 - Satu tahap per pesan; setiap tahap: kode + tes yang 100% lolos (`npm run check`).

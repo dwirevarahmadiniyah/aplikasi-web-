@@ -34,7 +34,7 @@ PENYEDIA = {
         "kunci_env": "GEMINI_API_KEY",
         # Dicoba berurutan: jika satu model sibuk (503) atau sudah dihapus (404), pakai berikutnya.
         # Nama "latest" otomatis mengikuti versi terbaru dari Google.
-        "model": ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-3.5-flash"],
+        "model": RMT["modelGemini"],
     },
     "deepseek": {
         "url": "https://api.deepseek.com/chat/completions",
@@ -167,25 +167,8 @@ def jawaban_bawaan(langkah: dict, tahap: int, tingkat: int, status: str | None, 
     return " ".join(bagian)
 
 
-SISTEM = (
-    "Kamu adalah Asisten Belajar matematika yang sabar untuk siswa SMP kelas VII–VIII di Indonesia. "
-    "Kamu memakai model Rigorous Mathematical Thinking (RMT): membimbing langkah demi langkah agar siswa berpikir sendiri.\n"
-    "Cara menjawab:\n"
-    "1. Tanggapi dulu pesan siswa secara langsung. Jika siswa bertanya arti istilah (misalnya distributif, koefisien, suku sejenis), "
-    "jelaskan artinya dengan bahasa sederhana dan satu contoh kecil yang angkanya berbeda dari soal.\n"
-    "2. Lalu beri SATU langkah kecil berikutnya atau SATU pertanyaan.\n"
-    "3. Jika siswa masih bingung, JANGAN mengulang penjelasan yang sama. Ganti cara: pecah menjadi langkah yang lebih kecil, "
-    "pakai contoh soal serupa dari bahan, atau tanyakan bagian mana yang membingungkan.\n"
-    "4. Jangan mengulang kalimat, sapaan, atau pertanyaan yang sudah kamu tulis sebelumnya. Jangan membuka dengan sapaan 'Halo', "
-    "dan jangan memakai kalimat penghibur yang sama berulang kali.\n"
-    "5. JANGAN PERNAH memberi jawaban akhir soal ini, hasil hitungan langkah ini, atau bentuk sederhananya. "
-    "Contoh serupa wajib memakai angka yang berbeda.\n"
-    "6. Benar/salah sudah diperiksa mesin dan diberikan kepadamu; jangan menilai sendiri. Jika mesin menyatakan belum tepat, "
-    "sampaikan dengan lembut dan tunjukkan bagian yang perlu dicek, tanpa memberi jawabannya.\n"
-    "7. Maksimal 3 kalimat pendek. Bahasa Indonesia sederhana, ramah, tidak menggurui.\n"
-    "8. Tulis matematika sebagai teks biasa seperti 4y + 3 atau x², tanpa LaTeX, tanpa tanda $, tanpa markdown.\n"
-    "9. Jangan meminta data pribadi. Jika siswa membahas hal di luar soal, ajak kembali ke soal dengan ramah."
-)
+# Instruksi untuk AI dibaca dari content/rmt.json (dipakai juga oleh Edge Function Supabase)
+SISTEM = RMT["sistemAI"]
 
 
 def susun_pesan(soal: dict, langkah: dict, tahap: int, tingkat: int, status: str | None, pesan_siswa: str, riwayat: list[dict] | None = None, diag: str = "") -> list[dict]:
@@ -201,7 +184,8 @@ def susun_pesan(soal: dict, langkah: dict, tahap: int, tingkat: int, status: str
     }
     if diag:
         konteks["rincian_pemeriksaan_mesin"] = diag + " Arahkan siswa HANYA ke bagian yang perlu dicek; jangan suruh mengulang bagian yang sudah tepat."
-    pesan = [{"role": "system", "content": SISTEM + "\nKonteks: " + json.dumps(konteks, ensure_ascii=False)}]
+    # separators ringkas agar sama persis dengan JSON.stringify di JavaScript
+    pesan = [{"role": "system", "content": SISTEM + "\nKonteks: " + json.dumps(konteks, ensure_ascii=False, separators=(",", ":"))}]
     for m in (riwayat or [])[-8:]:
         pesan.append({"role": "user" if m["peran"] == "siswa" else "assistant", "content": m["teks"]})
     pesan.append({"role": "user", "content": pesan_siswa or "Aku minta bimbingan untuk langkah ini."})
